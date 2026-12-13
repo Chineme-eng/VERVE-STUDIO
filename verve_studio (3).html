@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030304" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23030304'/%3E%3Cpath d='M8 9l8 15 8-15' stroke='%23C8FF2E' stroke-width='3' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}.w{opacity:1!important;transform:none!important}</style></noscript>
+  <meta property="og:title" content="VERVE STUDIO | Studio Films & Handheld UGC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Product photos elevated into studio films and handheld UGC. 48-hour delivery, zero product shipping." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Verve Studio","description":"Studio product photography and handheld UGC videos made from a single product photo.","offers":[{"@type":"Offer","name":"Launch Pack","price":"79","priceCurrency":"USD"},{"@type":"Offer","name":"Ad-Ready Pack","price":"149","priceCurrency":"USD"}]}</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <title>VERVE STUDIO | Studio Films & Handheld UGC</title>
+  <meta name="description" content="Product photos elevated into studio films and handheld UGC. 48-hour delivery with zero product shipping." />
+
+  <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF7F2',
+            obsidian: '#0B0B10',
+            ink: '#111116',
+            muted: '#575661',
+            violetGlow: '#7E22CE',
+            orangeGlow: '#F97316',
+            indigoGlow: '#4F46E5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --canvas: #FAF7F2;
+      --obsidian: #0B0B10;
+      --ink: #111116;
+      --border-light: rgba(17, 17, 22, 0.09);
+      --border-dark: rgba(255, 255, 255, 0.11);
+    }
+
+    html, body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Architectural subtle grid on alabaster canvas */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 22, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 22, 0.038) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Architectural subtle grid on obsidian cinema containers */
+    .bg-dark-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Fine SVG fractalNoise film-grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Frosted glass surface with specular top-edge highlight */
+    .glass-light {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 17, 22, 0.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        0 20px 44px -22px rgba(17, 17, 22, 0.14),
+        0 2px 6px rgba(17, 17, 22, 0.04);
+    }
+
+    .glass-dark {
+      background: rgba(18, 18, 26, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 24px 56px -20px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Scroll-reactive pill navbar */
+    .nav-pill {
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .nav-pill.condensed {
+      max-width: 780px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 18px 40px -16px rgba(17, 17, 22, 0.18);
+    }
+
+    /* 3D Hero Stage */
+    .hero-perspective {
+      perspective: 1300px;
+    }
+    .hero-deck {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    /* Editorial marquee continuous scroll */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Cursor-tracking radial spotlight border/surface effect */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(126, 34, 206, 0.18),
+        rgba(249, 115, 22, 0.08) 40%,
+        transparent 72%
+      );
+      z-index: 3;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Featured obsidian pricing card gradient border glow */
+    .obsidian-featured {
+      position: relative;
+      background:
+        linear-gradient(#0B0B10, #0B0B10) padding-box,
+        linear-gradient(135deg, rgba(126, 34, 206, 0.85), rgba(79, 70, 229, 0.65), rgba(249, 115, 22, 0.85)) border-box;
+      border: 1.5px solid transparent;
+      box-shadow:
+        0 32px 72px -24px rgba(11, 11, 16, 0.65),
+        0 0 48px -16px rgba(126, 34, 206, 0.35);
+    }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FAQ smooth accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Comparator slider */
+    .compare-stage {
+      touch-action: none;
+      user-select: none;
+    }
+
+    /* Subtle pulse for live REC dot */
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .rec-dot {
+      animation: recPulse 1.8s ease-in-out infinite;
+    }
+  
+    /* =========================================================================
+       UPGRADE LAYER: cinematic dark hero (Higgsfield) + clean numbered system (Dragonly)
+       ========================================================================= */
+    :root { --lime: #C8FF2E; --void: #030304; }
+    ::selection { background: var(--lime); color: #050505; }
+    :focus-visible { outline: 2px solid #7E22CE; outline-offset: 3px; }
+    .hero-dark :focus-visible, .footer-dark :focus-visible, #navbarPill :focus-visible { outline-color: var(--lime); }
+
+    /* Lime primary button: glow, shine sweep, magnetic */
+    .btn-lime { background: var(--lime); color: #050505; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; position: relative; overflow: hidden; will-change: transform;
+      transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+      box-shadow: 0 0 0 1px rgba(200,255,46,.5), 0 10px 30px -8px rgba(200,255,46,.45); }
+    .btn-lime:hover { box-shadow: 0 0 0 1px rgba(200,255,46,.9), 0 14px 44px -6px rgba(200,255,46,.7); }
+    .btn-lime::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%); transition: transform .7s ease;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); }
+    .btn-lime:hover::after { transform: translateX(120%); }
+
+    /* Announcement bar, scroll progress, cursor glow */
+    #announce { background: var(--void); color: rgba(255,255,255,.78); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .chip-new { background: var(--lime); color: #050505; font-weight: 700; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px; }
+    #scrollBar { box-shadow: 0 0 12px var(--lime); }
+    #cursorGlow { position: fixed; top: 0; left: 0; width: 400px; height: 400px; border-radius: 50%; pointer-events: none; z-index: 5; opacity: 0; will-change: transform; transition: opacity .4s;
+      background: radial-gradient(circle, rgba(200,255,46,.10), rgba(126,34,206,.07) 45%, transparent 70%); }
+
+    /* Dark glass navigation */
+    #navbarPill { background: rgba(8,8,12,.55); border-color: rgba(255,255,255,.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -16px rgba(0,0,0,.6); }
+    #navbarPill.condensed { background: rgba(8,8,12,.85); }
+    #navbarPill .text-ink { color: #fff; }
+    #navbarPill > a > span:first-child { background: var(--lime); color: #050505; }
+    .nav-link { color: rgba(255,255,255,.62); transition: color .2s, background .2s; }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav-link.on { color: #050505; background: var(--lime); }
+    #mobileMenuBtn { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.15); }
+    #mobileMenu { background: rgba(8,8,12,.92); border-color: rgba(255,255,255,.1); }
+    #mobileMenu a { color: #fff; }
+    #mobileMenu a:hover { background: rgba(255,255,255,.08); }
+
+    /* Hero: void black, violet/indigo atmosphere, masked grid */
+    .hero-dark { background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(126,34,206,.38), transparent 60%),
+      radial-gradient(900px 500px at 0% 40%, rgba(79,70,229,.24), transparent 60%), var(--void); }
+    .hero-dark::before { content: ""; position: absolute; inset: -20%; pointer-events: none;
+      background:
+        radial-gradient(40% 35% at 20% 30%, rgba(79,70,229,.35), transparent 70%),
+        radial-gradient(35% 30% at 80% 20%, rgba(126,34,206,.40), transparent 70%),
+        radial-gradient(30% 30% at 60% 85%, rgba(249,115,22,.16), transparent 70%);
+      animation: aurora 18s ease-in-out infinite alternate; }
+    @keyframes aurora { to { transform: translate(3%, 4%) rotate(4deg) scale(1.08); } }
+    .hero-dark > .pointer-events-none { animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate(40px, 30px) scale(1.12); } }
+    .text-grad { background: linear-gradient(100deg, #fff 8%, #C8FF2E 58%, #F97316 112%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+    .phone-aura { position: absolute; top: 50%; left: 50%; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; z-index: 0; pointer-events: none; filter: blur(44px);
+      background: radial-gradient(circle, rgba(200,255,46,.30), rgba(126,34,206,.20) 45%, transparent 70%); animation: auraPulse 6s ease-in-out infinite; }
+    @keyframes auraPulse { 50% { opacity: .55; } }
+    .hero-scene-tab.active { background: var(--lime) !important; color: #050505 !important; }
+    .hero-scene-tab:not(.active) { color: rgba(255,255,255,.6) !important; }
+    .hero-scene-tab:not(.active):hover { color: #fff !important; }
+
+    /* Prompt / Generate box */
+    .prompt-box { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 14px 16px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+    .chip { padding: 2px 8px; border: 1px solid rgba(255,255,255,.14); border-radius: 9999px; }
+    .caret { display: inline-block; width: 2px; height: 1em; background: var(--lime); margin-left: 2px; vertical-align: -2px; animation: recPulse 1s steps(2) infinite; }
+    .gen-fill { position: absolute; inset: 0; background: rgba(0,0,0,.2); transform: scaleX(0); transform-origin: left; pointer-events: none; z-index: 2; }
+    .busy .gen-fill { animation: gen 1.3s linear forwards; }
+    @keyframes gen { to { transform: scaleX(1); } }
+
+    /* Dark marquee strip */
+    .marquee-strip { background: var(--void); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .marquee-strip .marquee-track { font-size: 13px; }
+    .marquee-strip span { color: rgba(255,255,255,.62); }
+    .marquee-strip span:nth-child(even) { color: var(--lime); }
+
+    /* Numbered section eyebrows */
+    .num { display: inline-block; margin-right: .6rem; padding: .12rem .45rem; border-radius: 6px; background: var(--lime); color: #050505; font-weight: 700; }
+
+    /* Richer reveal */
+    .reveal { transform: translateY(32px) scale(.985); filter: blur(6px);
+      transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1), filter .9s ease; }
+    .reveal.visible { filter: none; transform: none; }
+
+    /* Process / comparator / gallery accents */
+    .process-step.active { border-color: rgba(200,255,46,.45) !important; box-shadow: 0 0 40px -12px rgba(200,255,46,.35); }
+    #compareHandle { background: var(--lime) !important; box-shadow: 0 0 24px rgba(200,255,46,.6); }
+    .spotlight-card video, .spotlight-card img { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+    .spotlight-card:hover video, .spotlight-card:hover img { transform: scale(1.045); }
+    .recreate-pill { position: absolute; left: 12px; bottom: 12px; z-index: 20; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9999px;
+      background: var(--lime); color: #050505; font-size: 11px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+    .spotlight-card:hover .recreate-pill { opacity: 1; transform: none; }
+    @media (hover: none) { .recreate-pill { opacity: 1; transform: none; } }
+
+    /* Modal pop */
+    @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+    #sampleModal.flex > div { animation: pop .35s cubic-bezier(.22,1,.36,1); }
+
+    /* Mega footer */
+    .footer-dark { background: var(--void); }
+    .footer-dark .foot-h { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .footer-dark a, .footer-dark .foot-link { display: block; color: rgba(255,255,255,.72); font-size: 14px; padding: 5px 0; text-align: left; transition: color .2s, transform .2s; }
+    .footer-dark a:hover, .footer-dark .foot-link:hover { color: var(--lime); transform: translateX(4px); }
+    .wordmark { font-weight: 700; letter-spacing: -.05em; line-height: .85; font-size: clamp(2.6rem, 11vw, 10rem); white-space: nowrap; text-align: center; user-select: none;
+      color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.16);
+      background: linear-gradient(180deg, rgba(200,255,46,.55), transparent 80%); -webkit-background-clip: text; background-clip: text; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .marquee-track { animation: none; }
+    }
+  
+    /* =========================================================================
+       UPGRADE LAYER 2: no grid lines, hero video, wall, arena, pinned process, dropdown, flow
+       ========================================================================= */
+    html, body { overflow-x: clip !important; }
+    html.scroll-smooth.lenis, html.lenis { scroll-behavior: auto !important; }
+
+    /* Hero video + headline words + photo-to-video demo */
+    .hero-vid { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-vid video { width: 100%; height: 100%; object-fit: cover; opacity: .3; filter: blur(3px) saturate(1.2); transform: scale(1.08); }
+    .hero-vid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,3,4,.72), rgba(3,3,4,.5) 40%, #030304); }
+    .w { display: inline-block; opacity: 0; transform: translateY(.55em); }
+    .reveal.visible .w { animation: wIn .85s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+    @keyframes wIn { to { opacity: 1; transform: none; } }
+    .photo-fly { position: absolute; left: -8%; top: 42%; z-index: 30; width: 92px; padding: 8px; border-radius: 14px; flex-direction: column; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.93); box-shadow: 0 20px 40px -12px rgba(0,0,0,.6); color: #111; font: 600 8px 'JetBrains Mono', monospace; letter-spacing: .08em; opacity: 0; animation: flyIn 6.5s ease-in-out infinite; }
+    .pf-bottle { width: 34px; height: 62px; margin-top: 8px; border-radius: 10px 10px 8px 8px; position: relative; background: linear-gradient(90deg, #d9d5cc, #f4f1ea 45%, #cfcac0); }
+    .pf-bottle::before { content: ""; position: absolute; top: -9px; left: 10px; width: 14px; height: 10px; border-radius: 3px; background: #111; }
+    @keyframes flyIn { 0% { opacity: 0; transform: translate(-60px,-20px) rotate(-12deg); } 8% { opacity: 1; } 40% { opacity: 1; transform: translate(120px,10px) rotate(2deg) scale(.95); }
+      58% { opacity: 0; transform: translate(200px,20px) scale(.35); } 100% { opacity: 0; transform: translate(200px,20px) scale(.35); } }
+    .scan-line { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 25; background: var(--lime); box-shadow: 0 0 24px 6px rgba(200,255,46,.55); opacity: 0; animation: scan 6.5s ease-in-out infinite; }
+    @keyframes scan { 0%, 40% { opacity: 0; top: 0; } 44% { opacity: 1; top: 0; } 58% { opacity: 1; top: 100%; } 60%, 100% { opacity: 0; top: 100%; } }
+
+    /* Work wall (two rows, opposite directions) */
+    #wall { background: var(--void); position: relative; padding-bottom: 7rem; }
+    #wall::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 80px; background: var(--canvas); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+    .wall-track { display: flex; gap: 16px; width: max-content; animation: marqueeScroll 70s linear infinite; }
+    .wall-track.reverse { animation-direction: reverse; animation-duration: 80s; }
+    .wall-row:hover .wall-track { animation-play-state: paused; }
+    .wall-card { position: relative; flex: none; width: 168px; aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #12121A; }
+    @media (min-width: 640px) { .wall-card { width: 206px; } }
+    .wall-card:hover .recreate-pill { opacity: 1; transform: none; }
+    .wall-tag { position: absolute; left: 10px; top: 10px; z-index: 20; padding: 3px 9px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 10px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); }
+
+    /* Arena (A/B test) */
+    .arena-opt { position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; border: 2px solid rgba(255,255,255,.1); transition: transform .3s, border-color .3s, box-shadow .3s; }
+    .arena-opt:hover { transform: translateY(-4px); border-color: rgba(200,255,46,.7); }
+    .arena-opt.picked { border-color: var(--lime); box-shadow: 0 0 40px -8px rgba(200,255,46,.5); }
+    .arena-tag { position: absolute; left: 10px; top: 10px; z-index: 20; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .1em; padding: 4px 10px; border-radius: 99px; background: rgba(0,0,0,.72); color: #fff; opacity: 0; transition: opacity .3s; }
+    #arenaChoices.revealed .arena-tag { opacity: 1; }
+    .ad { width: 22px; height: 4px; border-radius: 9px; background: rgba(255,255,255,.18); }
+    .ad.on { background: var(--lime); }
+
+    /* Process pinned storytelling (large screens only) */
+    @media (min-width: 1024px) and (min-height: 760px) {
+      #process { height: 230vh; padding-top: 0 !important; padding-bottom: 0 !important; }
+      #process > div { position: sticky; top: 84px; }
+    }
+
+    /* Work dropdown */
+    .nav-menu { position: absolute; top: 100%; left: 50%; padding-top: 14px; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .25s, transform .25s, visibility .25s; }
+    .nav-item:hover .nav-menu, .nav-item:focus-within .nav-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .nav-menu-inner { width: 430px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px; border-radius: 22px; background: rgba(8,8,12,.94); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(18px); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+    .nav-menu button { text-align: left; color: #fff; border-radius: 14px; padding: 6px; transition: background .2s; }
+    .nav-menu button:hover { background: rgba(255,255,255,.08); }
+    .nav-thumb { aspect-ratio: 3/4; border-radius: 10px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,.1); }
+
+    /* Mobile sticky CTA, custom cursor */
+    #stickyCta { transform: translateY(160%); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    #stickyCta.show { transform: none; }
+    #playCursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; will-change: transform; }
+    #playCursor span { display: flex; width: 76px; height: 76px; margin: -38px 0 0 -38px; align-items: center; justify-content: center; border-radius: 50%; background: var(--lime); color: #050505;
+      font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; transform: scale(0); transition: transform .25s cubic-bezier(.22,1,.36,1); }
+    #playCursor.on span { transform: scale(1); }
+
+    /* Sample flow */
+    .sc { padding: .4rem .85rem; border-radius: 9999px; border: 1px solid rgba(17,17,22,.15); font-size: 12px; font-weight: 500; background: #fff; transition: .2s; }
+    .sc.on { background: #050505; color: #fff; border-color: #050505; }
+    .sp { flex: 1; height: 3px; border-radius: 9px; background: rgba(17,17,22,.1); transition: background .3s; }
+    .sp.on { background: #050505; }
+    .dz { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px dashed rgba(17,17,22,.25); border-radius: 16px; background: #fff; cursor: pointer; transition: .2s; }
+    .dz:hover, .dz.drag { border-color: #7E22CE; background: #faf5ff; }
+  
+    /* =========================================================================
+       FINAL PASS: carousel, video section, mobile, section polish
+       ========================================================================= */
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    section { scroll-margin-top: 70px; }
+    .compare-stage { touch-action: pan-y !important; }
+    .dev-only { display: none !important; }
+    body.edit .dev-only { display: inline-flex !important; }
+
+    /* Hero phone carousel */
+    .hero-scene-tab { position: relative; overflow: hidden; white-space: nowrap; }
+    .hero-scene-tab.active::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(5,5,5,.55); transform-origin: left; transform: scaleX(var(--p, 0)); }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(34px) scale(.97); } }
+    #heroMediaMount.slide-in { animation: slideIn .55s cubic-bezier(.22,1,.36,1); }
+
+    /* Making-of video */
+    #makingPlayer video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #030304; }
+    #makingToggle { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border-radius: 50%; background: var(--lime); color: #050505; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 60px rgba(200,255,46,.45); transition: opacity .3s, transform .3s; pointer-events: none; }
+    #makingToggle.hide { opacity: 0; transform: scale(.7); }
+    #makingChips .sc.on { background: #050505; color: #fff; border-color: #050505; }
+    #makingChips .sc { padding: .5rem 1rem; }
+
+    /* Section polish */
+    #compare, #work, #faq { position: relative; }
+    #compare::before, #work::before { content: ""; position: absolute; left: 50%; top: 0; width: 900px; max-width: 100%; height: 420px; transform: translateX(-50%); pointer-events: none;
+      background: radial-gradient(closest-side, rgba(126,34,206,.09), transparent); }
+    .wall-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    #pricing .spotlight-card { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+    #pricing .spotlight-card:hover { transform: translateY(-6px); }
+    .faq-item { transition: box-shadow .3s, border-color .3s; }
+    .faq-item:hover { box-shadow: 0 18px 40px -22px rgba(17,17,22,.25); }
+    .faq-item.open { border-color: rgba(126,34,206,.4); }
+    #compareHint { transition: opacity .5s; }
+    #compareHint.gone { opacity: 0; }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .wall-card { width: 148px; border-radius: 16px; }
+      .prompt-box { padding: 12px 14px; }
+      .photo-fly { width: 74px; left: -2%; top: 40%; }
+      .pf-bottle { width: 28px; height: 52px; }
+      #makingToggle { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+      #makingChips { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; scrollbar-width: none; }
+      #makingChips .sc { flex: none; }
+      .arena-opt { border-radius: 16px; }
+      #pricing .spotlight-card { padding: 1.5rem; }
+    }
+    @media (max-width: 420px) {
+      .hero-scene-tab { padding-left: .7rem; padding-right: .7rem; font-size: 11px; }
+    }
+    @media (max-width: 767px) { footer.footer-dark { padding-bottom: 6.5rem; } }
+  
+    /* Final fixes */
+    @media (min-width: 1024px) and (max-height: 940px) {
+      .hero-dark { padding-top: 8.25rem !important; padding-bottom: 4.5rem !important; }
+      .hero-deck .aspect-\[9\/16\] { width: 248px !important; }
+    }
+    @media (max-width: 480px) {
+      #navbarPill [data-brand-name] { letter-spacing: .08em; font-size: 12px; white-space: nowrap; }
+      #navbarPill .btn-lime { white-space: nowrap; padding: .5rem .85rem; }
+    }
+    #stickyCta.suppress { transform: translateY(160%) !important; }
+  </style>
+</head>
+<body class="bg-alabaster text-ink selection:bg-obsidian selection:text-white">
+
+  <!-- Film-grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scrollBar" class="fixed top-0 left-0 h-[2px] z-[80] bg-[#C8FF2E] w-0" aria-hidden="true"></div>
+  <div id="cursorGlow" aria-hidden="true"></div>
+  <div id="playCursor" aria-hidden="true"><span>Play</span></div>
+  <div id="stickyCta" class="md:hidden fixed inset-x-4 z-[55]" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);">
+    <button type="button" class="open-sample-modal btn-lime w-full py-3.5 text-sm font-semibold"><span>Get a free sample</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+  </div>
+  <div id="announce" class="relative z-[55] h-10 flex items-center justify-center gap-3 px-4 text-[12px]">
+    <span class="chip-new">New</span>
+    <span class="truncate">Ad-Ready Pack now ships with 5 videos. Free watermarked sample in 24h.</span>
+    <button type="button" class="open-sample-modal hidden sm:inline text-[#C8FF2E] hover:text-white underline underline-offset-4 whitespace-nowrap">Try it free</button>
+  </div>
+
+  <!-- Hidden file input for live local file previews -->
+  <input type="file" id="globalLocalFileInput" accept="image/*,video/*" class="hidden" />
+
+  <!-- =========================================================================
+       1. FLOATING SCROLL-REACTIVE PILL NAVBAR
+       ========================================================================= -->
+  <header id="siteHeader" class="fixed top-[52px] left-0 right-0 z-50 px-4 pointer-events-none">
+    <nav id="navbarPill" class="nav-pill pointer-events-auto mx-auto max-w-[960px] rounded-full glass-light px-4 py-2.5 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-obsidian text-white flex items-center justify-center shadow-sm">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 3.5L8 13L13.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+            <circle cx="8" cy="4.2" r="1.4" fill="#F97316" />
+          </svg>
+        </span>
+        <span data-brand-name class="text-sm font-semibold tracking-[0.14em] uppercase text-ink">VERVE STUDIO</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1">
+        <a href="#process" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Process</a>
+        <a href="#compare" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Compare</a>
+        <div class="nav-item relative">
+          <a href="#work" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1">Work <i data-lucide="chevron-down" class="w-3 h-3"></i></a>
+          <div class="nav-menu"><div class="nav-menu-inner">
+            <button type="button" data-go="all"><div class="nav-thumb" style="background:linear-gradient(160deg,#1F1B3A,#7E22CE 80%)"></div><div class="text-xs font-semibold">All work</div><div class="text-[11px] text-white/50">Every format</div></button>
+            <button type="button" data-go="ugc"><div class="nav-thumb" style="background:linear-gradient(160deg,#14141F,#23203A 60%,#3B1F2B)"></div><div class="text-xs font-semibold">Handheld UGC</div><div class="text-[11px] text-white/50">9:16 videos</div></button>
+            <button type="button" data-go="studio"><div class="nav-thumb" style="background:linear-gradient(160deg,#1E212B,#343045 60%,#3F241A)"></div><div class="text-xs font-semibold">Studio product</div><div class="text-[11px] text-white/50">Stills and motion</div></button>
+          </div></div>
+        </div>
+        <a href="#pricing" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">Pricing</a>
+        <a href="#faq" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium">FAQ</a>
+        </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#pricing" class="inline-flex items-center gap-1.5 btn-lime px-4 py-2 text-xs font-semibold">
+          <span>Start a Pack</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="md:hidden w-9 h-9 rounded-full border border-black/10 bg-white/80 flex items-center justify-center text-ink" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden pointer-events-auto mx-auto max-w-[780px] mt-2 rounded-3xl glass-light p-3 flex-col gap-1 md:hidden">
+      <a href="#work" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-ink hover:bg-black/5">Work</a>
+      <a href="#process" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-ink hover:bg-black/5">Process</a>
+      <a href="#compare" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-ink hover:bg-black/5">Compare</a>
+      <a href="#pricing" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-ink hover:bg-black/5">Pricing</a>
+      <a href="#faq" class="mobile-nav-link px-4 py-2.5 rounded-2xl text-sm font-medium text-ink hover:bg-black/5">FAQ</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. EDITORIAL SPLIT HERO + INTERACTIVE 3D STUDIO DECK
+       ========================================================================= -->
+  <section id="top" class="hero-dark relative pt-40 pb-24 md:pt-44 md:pb-32 overflow-hidden text-white">
+    <div class="hero-vid" aria-hidden="true"><video src="assets/images_1.mp4" muted loop playsinline autoplay preload="metadata" onerror="this.parentNode.style.display='none'"></video></div>
+    <!-- Sculpted multi-stop luminous ambient glows behind Hero -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full opacity-25 blur-[110px]" style="background: radial-gradient(circle, #7E22CE 0%, transparent 70%);"></div>
+    <div class="pointer-events-none absolute top-10 right-0 w-[560px] h-[560px] rounded-full opacity-25 blur-[120px]" style="background: radial-gradient(circle, #4F46E5 0%, transparent 68%);"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full opacity-20 blur-[110px]" style="background: radial-gradient(circle, #F97316 0%, transparent 70%);"></div>
+
+    <div class="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-6 reveal">
+          <div class="inline-flex items-center gap-2 rounded-full glass-dark px-3.5 py-1.5 mb-7">
+            <span class="w-1.5 h-1.5 rounded-full bg-orangeGlow"></span>
+            <span class="font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white">48-Hour Delivery / Zero Shipping</span>
+          </div>
+
+          <h1 class="text-[2.75rem] sm:text-[3.5rem] lg:text-[4rem] font-semibold leading-[1.03] tracking-[-0.035em] text-white mb-6">
+            Product photos, elevated into <span class="font-serif italic font-normal text-[1.08em] tracking-[-0.01em] text-grad">studio films</span> and UGC.
+          </h1>
+
+          <p class="text-base sm:text-[1.05rem] leading-relaxed text-white/55 max-w-[500px] mb-8">
+            Send a single product photo from your store. Receive ad-ready handheld UGC videos and editorial studio photography within 48 hours, with zero inventory shipping or production delays.
+          </p>
+
+          <!-- Prompt / Generate box -->
+          <div class="prompt-box mb-6 max-w-[520px]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-white/45">Brief</span>
+              <span class="font-mono text-[10px] text-white/35">9:16 / 1080p / Sound</span>
+            </div>
+            <p class="text-sm text-white/85 min-h-[44px] leading-relaxed"><span id="promptTyped"></span><span class="caret"></span></p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex gap-1.5 font-mono text-[10px] text-white/55"><span class="chip">UGC</span><span class="chip">48H</span><span class="chip">NO SHIPPING</span></div>
+              <button type="button" id="generateBtn" class="btn-lime px-4 py-2 text-xs font-semibold">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Generate</span><span class="gen-fill"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-10">
+            <a href="#pricing" class="inline-flex items-center gap-2 btn-lime px-6 py-3.5 text-sm font-semibold">
+              <span>View Packs</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <button type="button" class="open-sample-modal inline-flex items-center gap-2 rounded-full glass-dark px-6 py-3.5 text-sm font-medium text-white hover:bg-white/10 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-lime-300"></i>
+              <span>Request Free Sample</span>
+            </button>
+          </div>
+
+          <!-- 3-Column Metric Bar -->
+          <div class="grid grid-cols-3 gap-3 max-w-[480px] pt-6 border-t border-white/10">
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight" data-count="48" data-suffix="h">48h</div>
+              <div class="text-xs text-white/55 mt-0.5">Turnaround</div>
+            </div>
+            <div class="border-l border-white/10 pl-4">
+              <div class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight" data-count="1080" data-suffix="p">1080p</div>
+              <div class="text-xs text-white/55 mt-0.5">Native Vertical</div>
+            </div>
+            <div class="border-l border-white/10 pl-4">
+              <div class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight">$0</div>
+              <div class="text-xs text-white/55 mt-0.5">Shipping Cost</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Studio Deck -->
+        <div class="lg:col-span-6 flex flex-col items-center reveal">
+          <div id="heroPerspective" class="hero-perspective relative w-full max-w-[460px] py-4 flex justify-center">
+            <div id="heroDeck" class="hero-deck relative w-full flex justify-center items-center">
+
+              <div class="phone-aura" aria-hidden="true"></div>
+              <div class="photo-fly flex" aria-hidden="true"><div class="pf-bottle"></div><span>PRODUCT.JPG</span></div>
+              <!-- Top-Left Floating Frosted Inspector Card -->
+              <div class="hidden sm:flex items-center gap-3 glass-dark rounded-2xl p-2.5 pr-4 absolute top-8 -left-4 z-20 max-w-[205px]" style="transform: translateZ(45px);">
+                <div id="heroInputThumb" class="w-11 h-12 rounded-xl bg-neutral-200 overflow-hidden flex-shrink-0 flex items-center justify-center relative border border-white/10">
+                  <i data-lucide="image" class="w-4 h-4 text-white/55"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-white/55">Input</div>
+                  <div class="text-xs font-semibold text-white truncate">1 Product Photo</div>
+                </div>
+              </div>
+
+              <!-- Dark-Bezel 9:16 Vertical Media Frame -->
+              <div class="relative w-[275px] sm:w-[295px] aspect-[9/16] rounded-[36px] p-2.5 bg-obsidian shadow-[0_40px_80px_-24px_rgba(11,11,16,0.5)] border border-white/15 z-10">
+                <div class="relative w-full h-full rounded-[27px] overflow-hidden bg-[#12121A]">
+                  <!-- Studio HUD Top Overlay -->
+                  <div class="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
+                    <div class="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/10 px-2.5 py-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-orangeGlow rec-dot"></span>
+                      <span class="font-mono text-[10px] text-white tracking-wider">REC</span>
+                    </div>
+                    <div class="rounded-full bg-black/55 backdrop-blur-md border border-white/10 px-2.5 py-1 font-mono text-[10px] text-white/85">
+                      1080p / 9:16
+                    </div>
+                  </div>
+
+                  <!-- Active Hero Media Container -->
+                  <div id="heroMediaMount" class="w-full h-full relative"></div>
+                  <div class="scan-line" aria-hidden="true"></div>
+
+                  <!-- Bottom Subtle Load Local Preview Button -->
+                  <div class="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between gap-2">
+                    <span id="heroSceneBadge" class="font-mono text-[10px] uppercase tracking-wider text-white/85 bg-black/55 backdrop-blur-md border border-white/10 px-2.5 py-1.5 rounded-full truncate">
+                      Apparel UGC
+                    </span>
+                    <button type="button" id="heroLocalBtn" class="dev-only inline-flex items-center gap-1.5 rounded-full bg-white/90 hover:bg-white text-neutral-900 px-3 py-1.5 text-[11px] font-medium transition shadow-md">
+                      <i data-lucide="upload" class="w-3 h-3"></i>
+                      <span>Load Local Preview</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Floating Frosted Inspector Card -->
+              <div class="hidden sm:flex items-center gap-2.5 glass-dark rounded-2xl px-3.5 py-2.5 absolute bottom-12 -right-3 z-20" style="transform: translateZ(50px);">
+                <span class="w-7 h-7 rounded-full bg-obsidian text-white flex items-center justify-center">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-orangeGlow"></i>
+                </span>
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-white/55">Output</div>
+                  <div class="text-xs font-semibold text-white">Logo Locked / Ready for Ads</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3 Interactive Scene Switcher Tabs -->
+          <div class="mt-5 inline-flex max-w-full items-center gap-1 rounded-full glass-dark p-1.5" role="tablist" aria-label="Hero Scene Selector">
+            <button type="button" class="hero-scene-tab active px-3.5 py-1.5 rounded-full text-xs font-medium transition bg-obsidian text-white" data-scene="apparel">Apparel UGC</button>
+            <button type="button" class="hero-scene-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition text-white/55 hover:text-white" data-scene="skincare">Skincare Studio</button>
+            <button type="button" class="hero-scene-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition text-white/55 hover:text-white" data-scene="beverage">Beverage Motion</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SEAMLESS EDITORIAL MARQUEE STRIP
+       ========================================================================= -->
+  <div class="marquee-strip py-4 overflow-hidden">
+    <div class="marquee-track flex items-center gap-10 font-mono text-xs tracking-[0.22em] uppercase text-muted">
+      <span>SKINCARE</span><span class="text-black/25">/</span>
+      <span>STREETWEAR</span><span class="text-black/25">/</span>
+      <span>BEVERAGE</span><span class="text-black/25">/</span>
+      <span>SUPPLEMENTS</span><span class="text-black/25">/</span>
+      <span>COSMETICS</span><span class="text-black/25">/</span>
+      <span>ACCESSORIES</span><span class="text-black/25">/</span>
+      <span>HOME GOODS</span><span class="text-black/25">/</span>
+      <!-- Duplicate for seamless loop -->
+      <span>SKINCARE</span><span class="text-black/25">/</span>
+      <span>STREETWEAR</span><span class="text-black/25">/</span>
+      <span>BEVERAGE</span><span class="text-black/25">/</span>
+      <span>SUPPLEMENTS</span><span class="text-black/25">/</span>
+      <span>COSMETICS</span><span class="text-black/25">/</span>
+      <span>ACCESSORIES</span><span class="text-black/25">/</span>
+      <span>HOME GOODS</span><span class="text-black/25">/</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. DEEP OBSIDIAN 3-STEP INTERACTIVE PIPELINE ("THE PROCESS")
+       ========================================================================= -->
+  <section id="wall" class="text-white pt-20 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 mb-10 reveal">
+      <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.08] max-w-2xl">Every clip here started as <span class="font-serif italic font-normal">one product photo.</span></h2>
+      <p class="text-sm text-white/55 mt-3 max-w-md">Hover to play. Click Recreate on any clip to get something like it for your product.</p>
+    </div>
+    <div class="wall-row"><div id="wallTrackA" class="wall-track"></div></div>
+    <div class="wall-row mt-4"><div id="wallTrackB" class="wall-track reverse"></div></div>
+  </section>
+
+  <section id="process" class="py-20 md:py-28 px-4 sm:px-8">
+    <div class="max-w-[1200px] mx-auto rounded-[36px] bg-obsidian text-white border border-white/10 relative overflow-hidden p-7 sm:p-12 lg:p-16 shadow-[0_40px_90px_-30px_rgba(11,11,16,0.75)] reveal">
+      <!-- Subtle violet and warm orange ambient rim glows -->
+      <div class="pointer-events-none absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full opacity-25 blur-[110px]" style="background: radial-gradient(circle, #7E22CE 0%, transparent 70%);"></div>
+      <div class="pointer-events-none absolute -bottom-28 -right-24 w-[420px] h-[420px] rounded-full opacity-20 blur-[110px]" style="background: radial-gradient(circle, #F97316 0%, transparent 70%);"></div>
+
+      <div class="relative z-10">
+        <div class="max-w-xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-orangeGlow mb-3"><span class="num">01</span>The Process</div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.08]">
+            A focused pipeline built for <span class="font-serif italic font-normal text-white/90">creative velocity.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left: 3 Clickable Step Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-3.5">
+            <button type="button" class="process-step active text-left rounded-2xl p-5 border border-white/20 bg-white/[0.08] transition-all relative" data-step="1">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white text-obsidian font-semibold">01</span>
+                <div>
+                  <h3 class="text-base font-semibold text-white mb-1">Send a Product Photo</h3>
+                  <p class="text-xs sm:text-sm text-white/65 leading-relaxed">Share a single clean product image or store URL. Our studio locks onto your label, stitching, and proportions.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="process-step text-left rounded-2xl p-5 border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition-all relative" data-step="2">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/10 text-white/80 font-semibold">02</span>
+                <div>
+                  <h3 class="text-base font-semibold text-white mb-1">Choose Direction and Format</h3>
+                  <p class="text-xs sm:text-sm text-white/65 leading-relaxed">Select handheld UGC fit-checks, talking hooks, or fluted-glass studio photography tailored to your brand.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="process-step text-left rounded-2xl p-5 border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition-all relative" data-step="3">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/10 text-white/80 font-semibold">03</span>
+                <div>
+                  <h3 class="text-base font-semibold text-white mb-1">Receive Ad-Ready Files</h3>
+                  <p class="text-xs sm:text-sm text-white/65 leading-relaxed">Review watermarked proofs first, then download clean 1080p vertical MP4s and high-res stills within 48 hours.</p>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right: Live Interactive UI Preview Panel -->
+          <div class="lg:col-span-7 glass-dark rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[340px]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+              </div>
+              <span id="processHudLabel" class="font-mono text-[11px] uppercase tracking-wider text-white/60">STAGE 01 / ASSET INTAKE</span>
+            </div>
+
+            <!-- Step 1 Preview: Minimal Asset Dropzone Spec -->
+            <div id="processPanel1" class="process-panel flex-1 flex flex-col justify-center">
+              <div class="rounded-2xl border border-dashed border-white/20 bg-white/[0.03] p-6 sm:p-8 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 mx-auto mb-4 flex items-center justify-center">
+                  <i data-lucide="scan-line" class="w-5 h-5 text-orangeGlow"></i>
+                </div>
+                <div class="font-mono text-xs text-white mb-1">PRODUCT_SOURCE_FLAT.PNG</div>
+                <p class="text-xs text-white/60 mb-5">2400 x 3000px / Color Profile sRGB / Logo Geometry Verified</p>
+                <div class="inline-flex flex-wrap justify-center gap-2 font-mono text-[10px] text-white/80">
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">ZERO SHIPPING</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">LABEL LOCKED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 Preview: Studio Control Deck -->
+            <div id="processPanel2" class="process-panel hidden flex-1 flex-col justify-center space-y-5">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-white/50 mb-2">Format</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-obsidian">Handheld UGC</span>
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/75 border border-white/10">Studio Packshot</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-white/50 mb-2">Lighting</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-obsidian">Natural Daylight</span>
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/75 border border-white/10">Fluted Studio</span>
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-white/50 mb-2">Aspect</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-obsidian">9:16 Vertical</span>
+                  <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/75 border border-white/10">4:5 Feed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 Preview: Export Deliverables Stack -->
+            <div id="processPanel3" class="process-panel hidden flex-1 flex-col justify-center space-y-3">
+              <div class="flex items-center justify-between rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="film" class="w-4 h-4 text-orangeGlow"></i>
+                  <div>
+                    <div class="font-mono text-xs text-white">UGC_FITCHECK_01.MP4</div>
+                    <div class="text-[11px] text-white/55">1080x1920 / 12s / Audio Mastered</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">READY</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="film" class="w-4 h-4 text-violet-400"></i>
+                  <div>
+                    <div class="font-mono text-xs text-white">STUDIO_MOTION_PEDESTAL.MP4</div>
+                    <div class="text-[11px] text-white/55">1080x1920 / 4s / Clean Loop</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">READY</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3.5">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="image" class="w-4 h-4 text-indigo-300"></i>
+                  <div>
+                    <div class="font-mono text-xs text-white">STUDIO_PACKSHOT_SET.ZIP</div>
+                    <div class="text-[11px] text-white/55">10 High-Res JPGs / 4:5 & 1:1</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">READY</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. DRAGGABLE BEFORE / AFTER STUDIO COMPARATOR ("THE DIFFERENCE")
+       ========================================================================= -->
+  <section id="making" class="relative py-20 md:py-28 px-4 sm:px-8">
+    <div class="max-w-[1100px] mx-auto">
+      <div class="max-w-2xl mb-8 reveal">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2">Behind the scenes</div>
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.08] text-ink mb-3">Watch one photo become <span class="font-serif italic font-normal">a finished ad.</span></h2>
+        <p class="text-sm sm:text-base text-muted max-w-lg">A time-lapse of our studio tool: upload the product, choose a creator, direct the scene and generate. Sped up for this page.</p>
+      </div>
+      <div class="reveal">
+        <div id="makingPlayer" class="relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-obsidian border border-black/10 shadow-[0_40px_90px_-30px_rgba(11,11,16,0.55)] cursor-pointer">
+          <video id="makingVideo" src="assets/studio_walkthrough.mp4" poster="assets/studio_walkthrough_poster.jpg" muted loop playsinline preload="metadata"></video>
+          <div id="makingToggle" class="hide"><i data-lucide="play" class="w-7 h-7"></i></div>
+          <div class="absolute bottom-0 inset-x-0 h-1 bg-white/10"><div id="makingBar" class="h-full w-0" style="background:#C8FF2E"></div></div>
+        </div>
+        <div id="makingChips" class="mt-4 flex flex-wrap justify-center gap-2"><button type="button" class="sc on">Upload</button><button type="button" class="sc">Creator</button><button type="button" class="sc">Scene</button><button type="button" class="sc">Generate</button><button type="button" class="sc">Result</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="py-20 md:py-24 px-5 sm:px-8">
+    <div class="max-w-[1000px] mx-auto reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2"><span class="num">02</span>The Difference</div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink">
+            Raw store photo to <span class="font-serif italic font-normal">campaign visual.</span>
+          </h2>
+        </div>
+
+        <!-- Preset Switcher Pills -->
+        <div class="inline-flex flex-wrap items-center gap-1 rounded-full glass-light p-1.5">
+          <button type="button" class="compare-preset active px-3.5 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition" data-preset="skincare">Skincare Serum</button>
+          <button type="button" class="compare-preset px-3.5 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition" data-preset="apparel">Apparel Fit</button>
+          <button type="button" class="compare-preset px-3.5 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition" data-preset="beverage">Beverage Can</button>
+        </div>
+      </div>
+
+      <!-- Interactive Split-Screen Container -->
+      <div id="compareStage" class="compare-stage relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-[28px] overflow-hidden border border-black/10 shadow-[0_30px_70px_-25px_rgba(17,17,22,0.22)] bg-obsidian cursor-ew-resize">
+        <!-- Right Layer: STUDIO OUTPUT -->
+        <div id="compareAfterLayer" class="absolute inset-0 w-full h-full"></div>
+        <span class="absolute top-4 right-4 z-20 font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full bg-obsidian/80 text-white backdrop-blur-md border border-white/15 pointer-events-none">
+          STUDIO OUTPUT
+        </span>
+
+        <!-- Left Layer: RAW INPUT -->
+        <div id="compareBeforeLayer" class="absolute inset-0 w-full h-full z-10" style="clip-path: inset(0 50% 0 0);"></div>
+        <span class="absolute top-4 left-4 z-20 font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/90 text-ink backdrop-blur-md border border-black/10 pointer-events-none">
+          RAW INPUT
+        </span>
+
+        <div id="compareHint" class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 rounded-full bg-obsidian/80 text-white backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-[11px] font-medium"><i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i><span>Drag to compare</span></div>
+        <!-- Vertical Tactile Drag Handle -->
+        <div id="compareHandle" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] bg-white z-30 pointer-events-none shadow-[0_0_20px_rgba(0,0,0,0.45)]">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white text-ink shadow-xl border border-black/10 flex items-center justify-center">
+            <i data-lucide="move-horizontal" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-4 text-center text-xs text-muted">Drag the handle left or right to compare the raw photo with the studio output.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. ASYMMETRIC BENTO PORTFOLIO GALLERY ("SELECTED WORK")
+       ========================================================================= -->
+  <section id="arena" class="py-20 md:py-24 px-5 sm:px-8">
+    <div class="max-w-[980px] mx-auto reveal">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2"><span class="num">03</span>The Test</div>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink mb-3">Which ad would you <span class="font-serif italic font-normal">run?</span></h2>
+        <p class="text-sm sm:text-base text-muted">Three rounds. Pick the image you would put ad budget behind.</p>
+      </div>
+      <div class="rounded-[28px] bg-obsidian text-white p-5 sm:p-8 border border-white/10 shadow-[0_40px_90px_-30px_rgba(11,11,16,0.7)]">
+        <div class="flex items-center justify-between mb-5">
+          <span id="arenaRound" class="font-mono text-[11px] uppercase tracking-widest text-white/50">Round 1 / 3</span>
+          <div id="arenaDots" class="flex gap-1.5"><span class="ad on"></span><span class="ad"></span><span class="ad"></span></div>
+        </div>
+        <div id="arenaChoices" class="grid grid-cols-2 gap-3 sm:gap-6 max-w-[640px] mx-auto"></div>
+        <div id="arenaResult" class="hidden text-center py-10">
+          <div id="arenaScore" class="text-4xl font-semibold tracking-[-0.03em] mb-2"></div>
+          <p id="arenaMsg" class="text-sm text-white/60 max-w-sm mx-auto mb-6"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" class="open-sample-modal btn-lime px-6 py-3 text-sm font-semibold"><span>Get a free sample</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            <button type="button" id="arenaAgain" class="rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition">Play again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="py-20 md:py-28 px-5 sm:px-8">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2"><span class="num">04</span>Selected Work</div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-ink">
+            Built to stop the <span class="font-serif italic font-normal">modern feed.</span>
+          </h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 rounded-full glass-light p-1.5">
+          <button type="button" class="work-filter active px-4 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition" data-filter="all">All Work</button>
+          <button type="button" class="work-filter px-4 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition" data-filter="ugc">Handheld UGC</button>
+          <button type="button" class="work-filter px-4 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition" data-filter="studio">Studio Product</button>
+        </div>
+      </div>
+
+      <!-- 6-Card Asymmetric Bento Grid -->
+      <div id="bentoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start reveal"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. PRICING SECTION ("SIMPLE STUDIO PACKS")
+       ========================================================================= -->
+  <section id="pricing" class="relative py-20 md:py-28 px-5 sm:px-8 overflow-hidden">
+    <!-- Ambient glows behind Pricing -->
+    <div class="pointer-events-none absolute top-1/4 left-1/4 w-[460px] h-[460px] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, #7E22CE 0%, transparent 70%);"></div>
+    <div class="pointer-events-none absolute bottom-10 right-1/4 w-[420px] h-[420px] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, #F97316 0%, transparent 70%);"></div>
+
+    <div class="relative max-w-[980px] mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2"><span class="num">05</span>Simple Studio Packs</div>
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] text-ink mb-3">
+          Transparent pricing, <span class="font-serif italic font-normal">zero retainers.</span>
+        </h2>
+        <p class="text-sm sm:text-base text-muted">One-time packs built for rapid ad testing and storefront upgrades.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch mb-8 reveal">
+        <!-- Card 1: Launch Pack (Light Frosted Glass) -->
+        <div class="spotlight-card glass-light rounded-[28px] p-8 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl font-semibold text-ink tracking-tight">Launch Pack</h3>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/5 text-muted">One-Time</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="text-5xl font-semibold tracking-[-0.04em] text-ink" data-count="79" data-prefix="$">$79</span>
+              <span class="text-xs text-muted">One-time payment</span>
+            </div>
+            <p class="text-xs text-muted mb-4">Focused creative set for a single SKU launch or product page refresh.</p><div class="flex flex-wrap items-end gap-1.5 mb-7"><span class="w-5 h-5 rounded-[5px] border bg-black/5 border-black/10"></span><span class="w-5 h-5 rounded-[5px] border bg-black/5 border-black/10"></span><span class="w-5 h-5 rounded-[5px] border bg-black/5 border-black/10"></span><span class="w-5 h-5 rounded-[5px] border bg-black/5 border-black/10"></span><span class="w-5 h-5 rounded-[5px] border bg-black/5 border-black/10"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="ml-2 font-mono text-[10px] text-muted">5 STILLS + 2 VIDEOS / $11.29 PER ASSET</span></div>
+
+            <ul class="space-y-3.5 text-sm text-ink mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-obsidian mt-0.5 flex-shrink-0"></i>
+                <span>5 Studio Product Stills</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-obsidian mt-0.5 flex-shrink-0"></i>
+                <span>2 Short Videos (4s to 8s)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-obsidian mt-0.5 flex-shrink-0"></i>
+                <span>1080p Vertical and Feed Formats</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-obsidian mt-0.5 flex-shrink-0"></i>
+                <span>48-Hour Delivery</span>
+              </li>
+            </ul>
+          </div>
+
+          <a id="launchPackBtn" href="#pricing" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-obsidian text-white py-3.5 px-6 text-sm font-medium hover:bg-neutral-800 transition">
+            <span>Order Launch Pack</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Ad-Ready Pack (Deep Obsidian with gradient border glow) -->
+        <div class="spotlight-card obsidian-featured rounded-[28px] p-8 sm:p-9 text-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl font-semibold text-white tracking-tight">Ad-Ready Pack</h3>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-obsidian font-semibold">Most Popular</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="text-5xl font-semibold tracking-[-0.04em] text-white" data-count="149" data-prefix="$">$149</span>
+              <span class="text-xs text-white/60">One-time payment</span>
+            </div>
+            <p class="text-xs text-white/60 mb-4">Full testing suite designed for paid social hooks, angles, and creative scale.</p><div class="flex flex-wrap items-end gap-1.5 mb-7"><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-5 h-5 rounded-[5px] border bg-white/15 border-white/20"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="w-4 h-7 rounded-[5px] border border-[#C8FF2E]/60 bg-[#C8FF2E]/25"></span><span class="ml-2 font-mono text-[10px] text-white/55">10 STILLS + 5 VIDEOS / $9.93 PER ASSET</span></div>
+
+            <ul class="space-y-3.5 text-sm text-white/90 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-orangeGlow mt-0.5 flex-shrink-0"></i>
+                <span>10 Studio Product Stills</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-orangeGlow mt-0.5 flex-shrink-0"></i>
+                <span>5 Videos (Handheld UGC + Studio Motion)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-orangeGlow mt-0.5 flex-shrink-0"></i>
+                <span>Multiple Creator Looks and Settings</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-orangeGlow mt-0.5 flex-shrink-0"></i>
+                <span>Priority 24 to 48-Hour Delivery</span>
+              </li>
+            </ul>
+          </div>
+
+          <a id="adReadyPackBtn" href="#pricing" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-obsidian py-3.5 px-6 text-sm font-semibold hover:bg-neutral-200 transition">
+            <span>Order Ad-Ready Pack</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-Item Trust Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 reveal">
+        <div class="glass-light rounded-2xl px-4 py-3.5 flex items-center justify-center gap-2.5 text-xs font-medium text-ink">
+          <i data-lucide="lock" class="w-4 h-4 text-violetGlow"></i>
+          <span>Secure Stripe Checkout</span>
+        </div>
+        <div class="glass-light rounded-2xl px-4 py-3.5 flex items-center justify-center gap-2.5 text-xs font-medium text-ink">
+          <i data-lucide="package-x" class="w-4 h-4 text-orangeGlow"></i>
+          <span>No Inventory Shipping</span>
+        </div>
+        <div class="glass-light rounded-2xl px-4 py-3.5 flex items-center justify-center gap-2.5 text-xs font-medium text-ink">
+          <i data-lucide="badge-check" class="w-4 h-4 text-indigoGlow"></i>
+          <span>Full Commercial Rights</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. FREE SAMPLE CTA BANNER + FAQ ACCORDION + EDITORIAL FOOTER
+       ========================================================================= -->
+  <section class="py-12 px-5 sm:px-8">
+    <div class="max-w-[980px] mx-auto rounded-[32px] bg-obsidian text-white p-8 sm:p-12 border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 reveal">
+      <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full opacity-25 blur-[80px]" style="background: radial-gradient(circle, #F97316 0%, transparent 70%);"></div>
+      <div class="relative z-10 max-w-lg">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-orangeGlow mb-2">24-Hour Proof</div>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] mb-2">
+          See your product before you <span class="font-serif italic font-normal">commit.</span>
+        </h2>
+        <p class="text-sm text-white/65">
+          Send one product photo and receive a complimentary watermarked studio or UGC sample within 24 hours.
+        </p>
+      </div>
+      <button type="button" class="open-sample-modal relative z-10 inline-flex items-center gap-2 btn-lime px-6 py-3.5 text-sm font-semibold flex-shrink-0">
+        <span>Request Free Sample</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Minimal FAQ Accordion -->
+  <section id="faq" class="py-16 md:py-24 px-5 sm:px-8">
+    <div class="max-w-[760px] mx-auto reveal">
+      <div class="text-center mb-10">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-violetGlow mb-2"><span class="num">06</span>FAQ</div>
+        <h2 class="text-3xl font-semibold tracking-[-0.03em] text-ink">Common questions</h2>
+      </div>
+
+      <div class="space-y-3" id="faqList">
+        <div class="faq-item glass-light rounded-2xl">
+          <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink">
+            <span>What is the standard turnaround time?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+              Complimentary watermarked samples are delivered within 24 hours. Full Launch and Ad-Ready packs are delivered within 24 to 48 hours of checkout.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-light rounded-2xl">
+          <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink">
+            <span>How do I submit my product photos?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+              Simply share a link to your Shopify or storefront product page, or send 1 to 2 clean front-facing product images via email. No physical inventory shipping is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-light rounded-2xl">
+          <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink">
+            <span>Are full commercial ad rights included?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+              Yes. Every paid pack includes perpetual commercial usage rights across TikTok, Instagram, Meta Ads, YouTube Shorts, and your online storefront.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item glass-light rounded-2xl">
+          <button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink">
+            <span>How do revisions work?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+              Each pack includes dedicated revision rounds to refine pacing, framing, lighting, or hook delivery so every file matches your brand standard.
+            </div>
+          </div>
+        </div>
+      <div class="faq-item glass-light rounded-2xl"><button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink"><span>What files will I receive?</span><i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i></button><div class="faq-content"><div class="px-6 pb-5 text-sm text-muted leading-relaxed">Vertical 1080x1920 MP4 videos and high-resolution stills in 4:5 and 1:1, delivered as a download once you approve the watermarked proofs.</div></div></div>
+        <div class="faq-item glass-light rounded-2xl"><button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink"><span>Is the work on this page what I will get?</span><i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i></button><div class="faq-content"><div class="px-6 pb-5 text-sm text-muted leading-relaxed">The clips and stills here show the style and quality of our packs. Your results are built from your own product photos, so details such as label, color and framing are specific to your product.</div></div></div>
+        <div class="faq-item glass-light rounded-2xl"><button type="button" class="faq-trigger w-full px-6 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink"><span>Do I have to pay before I see anything?</span><i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-muted transition-transform duration-300 flex-shrink-0"></i></button><div class="faq-content"><div class="px-6 pb-5 text-sm text-muted leading-relaxed">No. The free watermarked sample lets you judge the look first. You only order a pack if you like it.</div></div></div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Mega Footer -->
+  <footer class="footer-dark relative overflow-hidden px-5 sm:px-8 pt-20 pb-8 text-white">
+    <div class="pointer-events-none absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, #7E22CE 0%, transparent 70%);"></div>
+    <div class="relative z-10 max-w-[1200px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-10 mb-16">
+        <div class="col-span-2 md:col-span-5">
+          <h3 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-tight mb-6">Your next campaign starts with <span class="font-serif italic font-normal text-lime-300">one photo.</span></h3>
+          <button type="button" class="open-sample-modal btn-lime px-6 py-3 text-sm font-semibold"><span>Request Free Sample</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i></button>
+        </div>
+        <div class="md:col-span-2 md:col-start-7">
+          <div class="foot-h">Studio</div>
+          <a href="#process">Process</a><a href="#compare">Compare</a><a href="#work">Selected Work</a>
+        </div>
+        <div class="md:col-span-2">
+          <div class="foot-h">Packs</div>
+          <a href="#pricing">Launch Pack</a><a href="#pricing">Ad-Ready Pack</a><a href="#faq">FAQ</a>
+        </div>
+        <div class="md:col-span-2">
+          <div class="foot-h">Contact</div>
+          <a id="footerEmailLink" href="mailto:hello@vervestudio.co" class="font-mono !text-[13px]">hello@vervestudio.co</a>
+          <button type="button" class="open-sample-modal foot-link">Free Sample</button>
+        </div>
+      </div>
+      <div class="wordmark" aria-hidden="true" data-brand-name>VERVE STUDIO</div>
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/45">
+        <div class="flex items-center gap-3"><span data-brand-name class="font-semibold tracking-[0.14em] uppercase text-white/80">VERVE STUDIO</span><span>/</span><span id="footerCopyright"></span></div>
+        <span class="font-mono">48H DELIVERY / ZERO SHIPPING / FULL COMMERCIAL RIGHTS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       INTERACTIVE SAMPLE REQUEST MODAL
+       ========================================================================= -->
+  <div id="sampleModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-obsidian/70 backdrop-blur-md p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-[480px] rounded-[28px] bg-alabaster border border-black/10 shadow-2xl overflow-y-auto max-h-[calc(100dvh-2rem)]">
+      <div class="px-6 py-5 border-b border-black/10 flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-violetGlow">24-Hour Turnaround</div>
+          <h3 class="text-lg font-semibold text-ink">Request a Free Watermarked Sample</h3>
+        </div>
+        <button type="button" id="closeSampleModal" class="w-8 h-8 rounded-full border border-black/10 bg-white flex items-center justify-center text-ink hover:bg-obsidian hover:text-white transition" aria-label="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <form id="sampleForm" class="space-y-4" novalidate>
+          <div id="sampleProgress" class="flex items-center gap-1.5"><span class="sp on"></span><span class="sp"></span><span class="sp"></span></div>
+
+          <div class="sample-step" data-step="1">
+            <div class="text-xs font-medium text-muted mb-2">What are you selling?</div>
+            <div id="sCatChips" class="flex flex-wrap gap-2 mb-4">
+              <button type="button" class="sc on">Skincare</button><button type="button" class="sc">Apparel</button><button type="button" class="sc">Beverage</button><button type="button" class="sc">Supplements</button><button type="button" class="sc">Accessories</button><button type="button" class="sc">Other</button>
+            </div>
+            <input type="hidden" id="sCategory" value="Skincare" />
+            <div class="space-y-4">
+              <div><label for="sBrand" class="block text-xs font-medium text-muted mb-1.5">Brand name</label>
+                <input id="sBrand" type="text" required placeholder="e.g. Atelier North" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-obsidian" /></div>
+              <div><label for="sLink" class="block text-xs font-medium text-muted mb-1.5">Product link</label>
+                <input id="sLink" type="text" required placeholder="https://yourstore.com/products/item" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-obsidian" /></div>
+            </div>
+          </div>
+
+          <div class="sample-step hidden" data-step="2">
+            <div class="text-xs font-medium text-muted mb-2">Which format do you want first?</div>
+            <div id="sFormatChips" class="flex flex-wrap gap-2 mb-4">
+              <button type="button" class="sc on" data-val="Handheld UGC Video (9:16)">Handheld UGC</button><button type="button" class="sc" data-val="Studio Product Still (4:5)">Studio still</button><button type="button" class="sc" data-val="Studio Motion Clip (9:16)">Studio motion</button>
+            </div>
+            <select id="sFormat" class="hidden">
+              <option value="Handheld UGC Video (9:16)">Handheld UGC Video (9:16)</option><option value="Studio Product Still (4:5)">Studio Product Still (4:5)</option><option value="Studio Motion Clip (9:16)">Studio Motion Clip (9:16)</option>
+            </select>
+            <label id="sDrop" class="dz" for="sPhoto">
+              <span id="sPhotoPrev" class="w-12 h-12 rounded-xl bg-black/5 flex items-center justify-center flex-shrink-0 overflow-hidden"><i data-lucide="image-plus" class="w-5 h-5 text-muted"></i></span>
+              <span><span id="sPhotoName" class="block text-sm font-medium text-ink">Add a product photo</span><span class="block text-xs text-muted">Optional. Drop it here or click to choose.</span></span>
+            </label>
+            <input id="sPhoto" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="sample-step hidden" data-step="3">
+            <label for="sEmail" class="block text-xs font-medium text-muted mb-1.5">Where should we send your sample?</label>
+            <input id="sEmail" type="email" required placeholder="you@brand.com" class="w-full rounded-xl border border-black/15 bg-white px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-obsidian" />
+            <p class="text-xs text-muted mt-3">You will get a watermarked sample within 24 hours. No payment needed.</p>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="sampleBack" class="hidden rounded-full border border-black/15 bg-white text-ink py-3 px-5 text-sm font-medium hover:bg-neutral-50 transition">Back</button>
+            <button type="submit" id="sampleNext" class="flex-1 rounded-full bg-obsidian text-white py-3 text-sm font-medium hover:bg-neutral-800 transition">Continue</button>
+          </div>
+        </form>
+
+        <div id="sampleConfirmation" class="hidden space-y-4">
+          <p id="sampleStatus" class="text-sm font-medium text-ink"></p>
+          <div class="rounded-2xl bg-white border border-black/10 p-4 font-mono text-xs text-ink whitespace-pre-wrap" id="sampleBriefText"></div>
+          <div class="flex gap-2.5">
+            <a id="sampleMailtoBtn" href="#" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-obsidian text-white py-2.5 px-4 text-xs font-medium hover:bg-neutral-800 transition">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>Open Email</span>
+            </a>
+            <button type="button" id="copySampleBriefBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border border-black/15 bg-white text-ink py-2.5 px-4 text-xs font-medium hover:bg-neutral-50 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Brief</span>
+            </button>
+          </div>
+          <button type="button" id="resetSampleFormBtn" class="text-xs text-muted underline hover:text-ink">Submit another product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCRIPT: STUDIO_CONFIG & INTERACTIVE ENGINE
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       STUDIO_CONFIG: Edit brand details, Stripe URLs, and asset paths here.
+       Drop your real MP4/JPG files into an `assets/` folder next to index.html,
+       or use the live local file preview buttons on any card right now.
+       ========================================================================= */
+    const STUDIO_CONFIG = {
+      brandName: 'VERVE STUDIO',
+      contactEmail: 'hello@vervestudio.co',
+      formEndpoint: '', // paste a Formspree / Getform / Netlify form URL here to send requests automatically
+      stripeLaunchUrl: 'https://buy.stripe.com/your-launch-pack-link',
+      stripeAdReadyUrl: 'https://buy.stripe.com/your-ad-ready-pack-link',
+      mediaSlots: {
+        heroScenes: {
+          apparel: {
+            label: 'Apparel UGC',
+            type: 'video',
+            src: 'assets/Navy_embroidered_pullover_hoodie.mp4',
+            inputSrc: 'assets/hero_input_apparel.jpg',
+            title: 'Navy Hoodie Fit Check',
+            meta: '12s / 9:16 Vertical',
+            bg: 'linear-gradient(160deg, #161622 0%, #24213B 55%, #3B1F2B 100%)'
+          },
+          skincare: {
+            label: 'Skincare Studio',
+            type: 'video',
+            src: 'assets/images_1.mp4',
+            inputSrc: 'assets/hero_input_skincare.jpg',
+            title: 'Serum Fluted Pedestal',
+            meta: '4s / Studio Motion',
+            bg: 'linear-gradient(160deg, #1F242D 0%, #303746 55%, #1A1D24 100%)'
+          },
+          beverage: {
+            label: 'Beverage Motion',
+            type: 'video',
+            src: 'assets/Energy_drink_can_video.mp4',
+            inputSrc: 'assets/hero_input_beverage.jpg',
+            title: 'Energy Drink Outdoor Hook',
+            meta: '4s / Handheld UGC',
+            bg: 'linear-gradient(160deg, #251B14 0%, #3E2A1A 55%, #15141A 100%)'
+          }
+        },
+        comparatorPresets: {
+          skincare: {
+            before: { type: 'image', src: 'assets/compare_skincare_before.jpg', title: 'Plain Store Bottle Photo', bg: 'linear-gradient(135deg, #EAE6DF 0%, #F7F5F0 100%)', light: true },
+            after: { type: 'image', src: 'assets/images_4.jpg', title: 'Ribbed Glass & Marble Studio Output', bg: 'linear-gradient(135deg, #1A1A26 0%, #2E2347 55%, #3F241A 100%)', light: false }
+          },
+          apparel: {
+            before: { type: 'image', src: 'assets/compare_apparel_before.jpg', title: 'Flat-Lay Garment Photo', bg: 'linear-gradient(135deg, #E5E7EB 0%, #F3F4F6 100%)', light: true },
+            after: { type: 'video', src: 'assets/Navy_embroidered_pullover_hoodie.mp4', title: 'Handheld Mirror UGC Output', bg: 'linear-gradient(135deg, #11131D 0%, #1F2238 55%, #2B1F2E 100%)', light: false }
+          },
+          beverage: {
+            before: { type: 'image', src: 'assets/compare_beverage_before.jpg', title: 'White-Background Can Render', bg: 'linear-gradient(135deg, #EFECE6 0%, #FAF8F5 100%)', light: true },
+            after: { type: 'video', src: 'assets/Energy_drink_can_video.mp4', title: 'Outdoor Handheld UGC Output', bg: 'linear-gradient(135deg, #271E14 0%, #3B2814 55%, #14141C 100%)', light: false }
+          }
+        },
+        portfolio: [
+          {
+            id: 'card-hoodie',
+            title: 'Navy Hoodie Fit Check',
+            caption: 'Handheld mirror try-on with locked tonal chest embroidery.',
+            category: 'ugc',
+            badge: '12S VIDEO / 9:16',
+            type: 'video',
+            aspect: 'aspect-[9/16]',
+            src: 'assets/Navy_embroidered_pullover_hoodie.mp4',
+            bg: 'linear-gradient(160deg, #14141F 0%, #23203A 60%, #121218 100%)'
+          },
+          {
+            id: 'card-flatlay',
+            title: 'Ribbed Glass Skincare Flat Lay',
+            caption: 'Editorial marble composition with botanical shadows and texture.',
+            category: 'studio',
+            badge: 'STILL / 4:5',
+            type: 'image',
+            aspect: 'aspect-[4/5]',
+            src: 'assets/images_3.jpg',
+            bg: 'linear-gradient(160deg, #21222C 0%, #343045 60%, #1C1B22 100%)'
+          },
+          {
+            id: 'card-polo',
+            title: 'Knit Polo Mirror UGC',
+            caption: 'Natural daylight delivery highlighting knit drape and crest detail.',
+            category: 'ugc',
+            badge: '8S VIDEO / 9:16',
+            type: 'video',
+            aspect: 'aspect-[9/16]',
+            src: 'assets/Green_knit_polo_sweater_video.mp4',
+            bg: 'linear-gradient(160deg, #10201B 0%, #1B332A 60%, #101318 100%)'
+          },
+          {
+            id: 'card-serum-motion',
+            title: 'Skincare Serum Studio Motion',
+            caption: 'Slow pedestal push-in with clean diagonal window lighting.',
+            category: 'studio',
+            badge: '4S VIDEO / 9:16',
+            type: 'video',
+            aspect: 'aspect-[9/16]',
+            src: 'assets/images_1.mp4',
+            bg: 'linear-gradient(160deg, #1E212B 0%, #2D3242 60%, #16171F 100%)'
+          },
+          {
+            id: 'card-energy',
+            title: 'Energy Drink Outdoor UGC',
+            caption: 'High-retention cafe hook with crisp label typography.',
+            category: 'ugc',
+            badge: '4S VIDEO / 9:16',
+            type: 'video',
+            aspect: 'aspect-[9/16]',
+            src: 'assets/Energy_drink_can_video.mp4',
+            bg: 'linear-gradient(160deg, #2A1E12 0%, #442E16 60%, #15141A 100%)'
+          },
+          {
+            id: 'card-closeup',
+            title: 'Frosted Bottle Studio Close-Up',
+            caption: 'Macro glass condensation and high-key commercial lighting.',
+            category: 'studio',
+            badge: 'STILL / 4:5',
+            type: 'image',
+            aspect: 'aspect-[4/5]',
+            src: 'assets/images_2.jpg',
+            bg: 'linear-gradient(160deg, #1D1F28 0%, #2E2B3D 60%, #16161E 100%)'
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       APPLY BRAND CONFIG & STRIPE LINKS
+       ========================================================================= */
+    document.querySelectorAll('[data-brand-name]').forEach(el => {
+      el.textContent = STUDIO_CONFIG.brandName;
+    });
+    document.getElementById('footerCopyright').textContent = `Copyright ${new Date().getFullYear()}`;
+    const footerEmailLink = document.getElementById('footerEmailLink');
+    footerEmailLink.textContent = STUDIO_CONFIG.contactEmail;
+    footerEmailLink.href = `mailto:${STUDIO_CONFIG.contactEmail}`;
+
+    function wireStripeButton(btnId, url) {
+      const btn = document.getElementById(btnId);
+      if (url && !url.includes('your-launch-pack-link') && !url.includes('your-ad-ready-pack-link')) {
+        btn.href = url;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+      } else {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openSampleModal();
+        });
+      }
+    }
+    wireStripeButton('launchPackBtn', STUDIO_CONFIG.stripeLaunchUrl);
+    wireStripeButton('adReadyPackBtn', STUDIO_CONFIG.stripeAdReadyUrl);
+
+    /* =========================================================================
+       SHARED LOCAL FILE PICKER (IMAGE & VIDEO)
+       ========================================================================= */
+    const globalFileInput = document.getElementById('globalLocalFileInput');
+    let onFileSelectedCallback = null;
+
+    function openLocalPicker(callback) {
+      onFileSelectedCallback = callback;
+      globalFileInput.value = '';
+      globalFileInput.click();
+    }
+
+    globalFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !onFileSelectedCallback) return;
+      const objectUrl = URL.createObjectURL(file);
+      const detectedType = file.type.startsWith('video') ? 'video' : 'image';
+      onFileSelectedCallback(objectUrl, detectedType, file.name);
+      onFileSelectedCallback = null;
+    });
+
+    /* =========================================================================
+       GENERIC MEDIA MOUNTER WITH FALLBACK PLACEHOLDER
+       ========================================================================= */
+    function mountMedia(container, item, options = {}) {
+      const { autoplay = true, showUnmute = false } = options;
+      container.innerHTML = '';
+
+      // Refined placeholder layer
+      const placeholder = document.createElement('div');
+      placeholder.className = 'w-full h-full flex flex-col items-center justify-center p-6 text-center select-none';
+      placeholder.style.background = item.bg || 'linear-gradient(160deg, #14141F, #23203A)';
+      const textClass = item.light ? 'text-ink' : 'text-white';
+      const subClass = item.light ? 'text-muted' : 'text-white/60';
+      const iconBg = item.light ? 'bg-black/5 border-black/10' : 'bg-white/10 border-white/15';
+
+      placeholder.innerHTML = `
+        <div class="w-11 h-11 rounded-2xl border ${iconBg} flex items-center justify-center mb-3">
+          <i data-lucide="${item.type === 'video' ? 'play' : 'image'}" class="w-4 h-4 ${textClass}"></i>
+        </div>
+        <div class="text-sm font-medium ${textClass} mb-1">${item.title || 'Studio Preview'}</div>
+        <div class="font-mono text-[10px] ${subClass} break-all max-w-[220px]">${item.src}</div>
+      `;
+      container.appendChild(placeholder);
+
+      if (item.type === 'video') {
+        const video = document.createElement('video');
+        video.src = item.src;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.className = 'hidden w-full h-full object-cover absolute inset-0 z-10';
+
+        video.addEventListener('loadeddata', () => {
+          placeholder.remove();
+          video.classList.remove('hidden');
+          if (autoplay) video.play().catch(() => {});
+
+          if (showUnmute) {
+            const muteBtn = document.createElement('button');
+            muteBtn.type = 'button';
+            muteBtn.className = 'absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/80 transition';
+            muteBtn.setAttribute('aria-label', 'Toggle audio');
+            muteBtn.innerHTML = '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i>';
+            muteBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              video.muted = !video.muted;
+              muteBtn.innerHTML = `<i data-lucide="${video.muted ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i>`;
+              lucide.createIcons();
+            });
+            container.appendChild(muteBtn);
+            lucide.createIcons();
+          }
+        });
+        container.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = item.src;
+        img.alt = item.title || 'Studio visual';
+        img.className = 'hidden w-full h-full object-cover absolute inset-0 z-10';
+        img.addEventListener('load', () => {
+          placeholder.remove();
+          img.classList.remove('hidden');
+        });
+        container.appendChild(img);
+      }
+
+      lucide.createIcons();
+    }
+
+    /* =========================================================================
+       1. SCROLL-REACTIVE NAVBAR & MOBILE DRAWER
+       ========================================================================= */
+    const navbarPill = document.getElementById('navbarPill');
+    window.addEventListener('scroll', () => {
+      syncScroll();
+    }, { passive: true });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
+
+    /* =========================================================================
+       2. HERO 3D TILT + SCENE TABS + LOCAL PREVIEW
+       ========================================================================= */
+    const heroPerspective = document.getElementById('heroPerspective');
+    const heroDeck = document.getElementById('heroDeck');
+    const heroMediaMount = document.getElementById('heroMediaMount');
+    const heroSceneBadge = document.getElementById('heroSceneBadge');
+    const heroInputThumb = document.getElementById('heroInputThumb');
+    let activeHeroSceneKey = 'apparel';
+
+    if (heroPerspective && heroDeck) {
+      heroPerspective.addEventListener('mousemove', (e) => {
+        const r = heroPerspective.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        heroDeck.style.transform = `rotateY(${nx * 13}deg) rotateX(${-ny * 10}deg)`;
+      });
+      heroPerspective.addEventListener('mouseleave', () => {
+        heroDeck.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    function renderHeroScene(sceneKey) {
+      activeHeroSceneKey = sceneKey;
+      const scene = STUDIO_CONFIG.mediaSlots.heroScenes[sceneKey];
+      heroSceneBadge.textContent = scene.label;
+      mountMedia(heroMediaMount, scene, { autoplay: true, showUnmute: true });
+
+      // Attempt to load input thumbnail if present
+      heroInputThumb.innerHTML = '<i data-lucide="image" class="w-4 h-4 text-muted"></i>';
+      const thumbImg = document.createElement('img');
+      thumbImg.src = scene.inputSrc;
+      thumbImg.alt = scene.label;
+      thumbImg.className = 'hidden w-full h-full object-cover absolute inset-0';
+      thumbImg.addEventListener('load', () => {
+        thumbImg.classList.remove('hidden');
+      });
+      heroInputThumb.appendChild(thumbImg);
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.hero-scene-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hero-scene-tab').forEach(b => {
+          b.classList.remove('active', 'bg-obsidian', 'text-white');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('active', 'bg-obsidian', 'text-white');
+        btn.classList.remove('text-muted');
+        renderHeroScene(btn.dataset.scene);
+      });
+    });
+
+    document.getElementById('heroLocalBtn').addEventListener('click', () => {
+      openLocalPicker((url, type, name) => {
+        const scene = STUDIO_CONFIG.mediaSlots.heroScenes[activeHeroSceneKey];
+        scene.src = url;
+        scene.type = type;
+        scene.title = name;
+        renderHeroScene(activeHeroSceneKey);
+      });
+    });
+
+    renderHeroScene('apparel');
+
+    /* =========================================================================
+       4. OBSIDIAN 3-STEP INTERACTIVE PIPELINE
+       ========================================================================= */
+    const processHudMap = {
+      1: 'STAGE 01 / ASSET INTAKE',
+      2: 'STAGE 02 / DIRECTION & FORMAT',
+      3: 'STAGE 03 / AD-READY DELIVERABLES'
+    };
+    const processHudLabel = document.getElementById('processHudLabel');
+
+    document.querySelectorAll('.process-step').forEach(stepBtn => {
+      stepBtn.addEventListener('click', () => {
+        const stepNum = stepBtn.dataset.step;
+        document.querySelectorAll('.process-step').forEach(b => {
+          b.classList.remove('active', 'border-white/20', 'bg-white/[0.08]');
+          b.classList.add('border-white/10', 'bg-white/[0.02]');
+          const numBadge = b.querySelector('span');
+          numBadge.classList.remove('bg-white', 'text-obsidian');
+          numBadge.classList.add('bg-white/10', 'text-white/80');
+        });
+
+        stepBtn.classList.add('active', 'border-white/20', 'bg-white/[0.08]');
+        stepBtn.classList.remove('border-white/10', 'bg-white/[0.02]');
+        const activeBadge = stepBtn.querySelector('span');
+        activeBadge.classList.add('bg-white', 'text-obsidian');
+        activeBadge.classList.remove('bg-white/10', 'text-white/80');
+
+        document.querySelectorAll('.process-panel').forEach(p => {
+          p.classList.add('hidden');
+          p.classList.remove('flex');
+        });
+        const targetPanel = document.getElementById(`processPanel${stepNum}`);
+        targetPanel.classList.remove('hidden');
+        targetPanel.classList.add('flex');
+        processHudLabel.textContent = processHudMap[stepNum];
+      });
+    });
+
+    /* =========================================================================
+       5. DRAGGABLE BEFORE / AFTER STUDIO COMPARATOR
+       ========================================================================= */
+    const compareStage = document.getElementById('compareStage');
+    const compareBeforeLayer = document.getElementById('compareBeforeLayer');
+    const compareAfterLayer = document.getElementById('compareAfterLayer');
+    const compareHandle = document.getElementById('compareHandle');
+    let activePresetKey = 'skincare';
+    let isDraggingCompare = false;
+
+    function renderComparatorPreset(key) {
+      activePresetKey = key;
+      const preset = STUDIO_CONFIG.mediaSlots.comparatorPresets[key];
+      mountMedia(compareBeforeLayer, preset.before, { autoplay: true });
+      mountMedia(compareAfterLayer, preset.after, { autoplay: true });
+    }
+
+    function setCompareSplit(clientX) {
+      const rect = compareStage.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(4, Math.min(96, pct));
+      compareBeforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      compareHandle.style.left = `${pct}%`;
+    }
+
+    compareStage.addEventListener('mousedown', (e) => {
+      isDraggingCompare = true;
+      setCompareSplit(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (isDraggingCompare) setCompareSplit(e.clientX);
+    });
+    window.addEventListener('mouseup', () => { isDraggingCompare = false; });
+
+    compareStage.addEventListener('touchstart', (e) => {
+      isDraggingCompare = true;
+      if (e.touches[0]) setCompareSplit(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (isDraggingCompare && e.touches[0]) setCompareSplit(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchend', () => { isDraggingCompare = false; });
+
+    document.querySelectorAll('.compare-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.compare-preset').forEach(b => {
+          b.classList.remove('active', 'bg-obsidian', 'text-white');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('active', 'bg-obsidian', 'text-white');
+        btn.classList.remove('text-muted');
+        renderComparatorPreset(btn.dataset.preset);
+      });
+    });
+
+    renderComparatorPreset('skincare');
+
+    /* =========================================================================
+       6. ASYMMETRIC BENTO PORTFOLIO GALLERY
+       ========================================================================= */
+    const bentoGrid = document.getElementById('bentoGrid');
+
+    function renderBentoGallery(filter = 'all') {
+      bentoGrid.innerHTML = '';
+      const items = STUDIO_CONFIG.mediaSlots.portfolio.filter(item =>
+        filter === 'all' || item.category === filter
+      );
+
+      items.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'spotlight-card rounded-[24px] bg-white/90 border border-black/10 shadow-[0_14px_34px_-18px_rgba(17,17,22,0.16)] overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-24px_rgba(17,17,22,0.28)]';
+
+        const frameWrap = document.createElement('div');
+        frameWrap.className = `cursor-play relative w-full ${item.aspect} bg-obsidian overflow-hidden`;
+
+        const mediaTarget = document.createElement('div');
+        mediaTarget.className = 'w-full h-full relative';
+        mountMedia(mediaTarget, item, { autoplay: true, showUnmute: true });
+        frameWrap.appendChild(mediaTarget);
+
+        // Format/Duration Pill Badge
+        const badge = document.createElement('span');
+        badge.className = 'absolute top-3 left-3 z-20 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-md border border-white/15 pointer-events-none';
+        badge.textContent = item.badge;
+        frameWrap.appendChild(badge);
+
+        // Discreet Click-to-Load Local Preview Button
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.className = 'dev-only absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/90 hover:bg-white text-ink px-3 py-1.5 text-[11px] font-medium shadow-md transition';
+        loadBtn.innerHTML = '<i data-lucide="upload" class="w-3 h-3"></i><span>Load Local File</span>';
+        loadBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openLocalPicker((url, type) => {
+            item.src = url;
+            item.type = type;
+            mountMedia(mediaTarget, item, { autoplay: true, showUnmute: true });
+          });
+        });
+        frameWrap.appendChild(loadBtn);
+
+        // Recreate pill (appears on hover)
+        const rec = document.createElement('button');
+        rec.type = 'button';
+        rec.className = 'recreate-pill';
+        rec.innerHTML = '<span>Recreate this look</span>';
+        rec.addEventListener('click', (e) => { e.stopPropagation(); openSampleModal(); });
+        frameWrap.appendChild(rec);
+
+        card.appendChild(frameWrap);
+
+        // Caption Footer
+        const meta = document.createElement('div');
+        meta.className = 'p-5 relative z-10';
+        meta.innerHTML = `
+          <h3 class="text-base font-semibold text-ink tracking-tight mb-1">${item.title}</h3>
+          <p class="text-xs text-muted leading-relaxed">${item.caption}</p>
+        `;
+        card.appendChild(meta);
+
+        // Mouse-tracking radial spotlight
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+
+        bentoGrid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.work-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.work-filter').forEach(b => {
+          b.classList.remove('active', 'bg-obsidian', 'text-white');
+          b.classList.add('text-muted');
+        });
+        btn.classList.add('active', 'bg-obsidian', 'text-white');
+        btn.classList.remove('text-muted');
+        renderBentoGallery(btn.dataset.filter);
+      });
+    });
+
+    renderBentoGallery('all');
+
+    /* =========================================================================
+       8. FAQ ACCORDION & SAMPLE REQUEST MODAL
+       ========================================================================= */
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-content').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          content.style.maxHeight = `${content.scrollHeight}px`;
+        }
+      });
+    });
+
+    const sampleModal = document.getElementById('sampleModal');
+    const sampleForm = document.getElementById('sampleForm');
+    const sampleConfirmation = document.getElementById('sampleConfirmation');
+    const sampleBriefText = document.getElementById('sampleBriefText');
+    const sampleMailtoBtn = document.getElementById('sampleMailtoBtn');
+    const copySampleBriefBtn = document.getElementById('copySampleBriefBtn');
+    let latestBrief = '';
+
+    function openSampleModal() {
+      sampleModal.classList.remove('hidden');
+      sampleModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSampleModal() {
+      sampleModal.classList.add('hidden');
+      sampleModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.open-sample-modal').forEach(btn => {
+      btn.addEventListener('click', openSampleModal);
+    });
+    document.getElementById('closeSampleModal').addEventListener('click', closeSampleModal);
+    sampleModal.addEventListener('click', (e) => { if (e.target === sampleModal) closeSampleModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSampleModal(); });
+
+    sampleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (sampleStep < 3) { goSampleStep(sampleStep + 1); return; }
+      const brand = document.getElementById('sBrand').value.trim();
+      const link = document.getElementById('sLink').value.trim();
+      const format = document.getElementById('sFormat').value;
+      const email = document.getElementById('sEmail').value.trim();
+
+      latestBrief = `Free Watermarked Sample Request\nBrand: ${brand}\nCategory: ${document.getElementById('sCategory').value}\nProduct Link: ${link}\nFormat: ${format}\nReply Email: ${email}\nPhoto: ${(document.getElementById('sPhoto').files[0] || {}).name || 'not attached (reply with your product photo)'}`;
+      sampleBriefText.textContent = latestBrief;
+      sampleMailtoBtn.href = `mailto:${STUDIO_CONFIG.contactEmail}?subject=${encodeURIComponent('Free Sample Request: ' + brand)}&body=${encodeURIComponent(latestBrief)}`;
+
+      sampleForm.classList.add('hidden');
+      sampleConfirmation.classList.remove('hidden');
+      submitSample();
+    });
+
+    copySampleBriefBtn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = latestBrief;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        copySampleBriefBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copied</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          copySampleBriefBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy Brief</span>';
+          lucide.createIcons();
+        }, 1800);
+      } catch (err) {
+        copySampleBriefBtn.textContent = 'Copy from box above';
+      }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById('resetSampleFormBtn').addEventListener('click', () => {
+      sampleForm.reset();
+      sampleConfirmation.classList.add('hidden');
+      sampleForm.classList.remove('hidden');
+    });
+
+    /* =========================================================================
+       SCROLL REVEAL OBSERVER & ICON INITIALIZATION
+       ========================================================================= */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* =========================================================================
+       UPGRADE LAYER: scroll sync, cursor glow, magnetic buttons, prompt box,
+       scroll-spy, spotlight everywhere, process autoplay, comparator intro
+       ========================================================================= */
+    const siteHeader = document.getElementById('siteHeader');
+    const scrollBar = document.getElementById('scrollBar');
+    function syncScroll() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      navbarPill.classList.toggle('condensed', y > 36);
+      siteHeader.style.top = Math.max(16, 52 - y) + 'px';
+      scrollBar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+      document.getElementById('stickyCta').classList.toggle('show', y > 600);
+    }
+    syncScroll();
+
+    const glow = document.getElementById('cursorGlow');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        glow.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+        glow.style.opacity = 1;
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => { glow.style.opacity = 0; });
+    }
+
+    document.querySelectorAll('.btn-lime').forEach(b => {
+      b.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      const c = e.target.closest && e.target.closest('.spotlight-card');
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    /* Hero prompt box: typewriter + Generate cycles scenes */
+    const HERO_PROMPTS = {
+      apparel: 'A woman films a mirror fit-check in a navy embroidered hoodie, handheld phone video, soft daylight',
+      skincare: 'Slow push-in on a serum bottle on a fluted pedestal, marble surface, diagonal window light',
+      beverage: 'Handheld cafe hook, energy drink can with crisp label, outdoor golden hour, quick pan'
+    };
+    const promptTyped = document.getElementById('promptTyped');
+    let typeTimer;
+    function typePrompt(key) {
+      clearInterval(typeTimer);
+      const text = HERO_PROMPTS[key];
+      let i = 0;
+      promptTyped.textContent = '';
+      typeTimer = setInterval(() => {
+        promptTyped.textContent = text.slice(0, ++i);
+        if (i >= text.length) clearInterval(typeTimer);
+      }, 18);
+    }
+    document.querySelectorAll('.hero-scene-tab').forEach(b => b.addEventListener('click', () => typePrompt(b.dataset.scene)));
+    typePrompt('apparel');
+
+    const generateBtn = document.getElementById('generateBtn');
+    const sceneOrder = ['apparel', 'skincare', 'beverage'];
+    generateBtn.addEventListener('click', () => {
+      if (generateBtn.classList.contains('busy')) return;
+      generateBtn.classList.add('busy');
+      setTimeout(() => {
+        generateBtn.classList.remove('busy');
+        const next = sceneOrder[(sceneOrder.indexOf(activeHeroSceneKey) + 1) % sceneOrder.length];
+        document.querySelector(`.hero-scene-tab[data-scene="${next}"]`).click();
+      }, 1300);
+    });
+
+    /* Scroll-spy for nav */
+    const spyLinks = [...document.querySelectorAll('.nav-link')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) spyLinks.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'process', 'compare', 'work', 'pricing', 'faq'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+    /* Process steps auto-advance while in view (pauses on hover / click) */
+    const procSteps = [...document.querySelectorAll('.process-step')];
+    const procEl = document.getElementById('process');
+    let procIdx = 0, procPaused = false, procVisible = false, procAuto = false;
+    new IntersectionObserver(([e]) => { procVisible = e.isIntersecting; }, { threshold: 0.35 }).observe(procEl);
+    procSteps.forEach((s, i) => s.addEventListener('click', () => { if (!procAuto) { procPaused = true; procIdx = i; } }));
+    procEl.addEventListener('mouseenter', () => { procPaused = true; });
+    procEl.addEventListener('mouseleave', () => { procPaused = false; });
+    setInterval(() => {
+      if (pinMQ.matches || !procVisible || procPaused) return;
+      procIdx = (procIdx + 1) % procSteps.length;
+      procAuto = true; procSteps[procIdx].click(); procAuto = false;
+    }, 4500);
+
+    /* Comparator: one-time intro sweep to hint at dragging */
+    let compareSwept = false;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || compareSwept) return;
+      compareSwept = true;
+      const r = compareStage.getBoundingClientRect();
+      const t0 = performance.now();
+      (function frame(t) {
+        const p = Math.min((t - t0) / 1800, 1);
+        const x = 50 + Math.sin(p * Math.PI * 2) * 28 * (1 - p * 0.4);
+        if (!isDraggingCompare) setCompareSplit(r.left + (r.width * x) / 100);
+        if (p < 1 && !isDraggingCompare) requestAnimationFrame(frame);
+      })(t0);
+    }, { threshold: 0.5 }).observe(compareStage);
+    
+    /* =========================================================================
+       UPGRADE LAYER 2
+       ========================================================================= */
+    const pinMQ = window.matchMedia('(min-width: 1024px) and (min-height: 760px)');
+
+    /* Smooth scrolling (Lenis) with anchor support */
+    let lenis = null;
+    if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      lenis = new Lenis({ lerp: 0.09, prevent: (n) => !!(n.closest && n.closest('#sampleModal')) });
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const t = id.length > 1 && document.querySelector(id);
+        if (!t) return;
+        e.preventDefault();
+        lenis.scrollTo(t, { offset: -70 });
+      }));
+    }
+
+    /* Headline word-by-word reveal */
+    (function splitHeadline() {
+      const h1 = document.querySelector('#top h1');
+      let i = 0; const out = [];
+      h1.childNodes.forEach(n => {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach(t => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { out.push(document.createTextNode(' ')); return; }
+            const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t; out.push(s);
+          });
+        } else {
+          const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.appendChild(n.cloneNode(true)); out.push(s);
+        }
+      });
+      h1.textContent = '';
+      out.forEach(o => h1.appendChild(o));
+    })();
+
+    /* Hero background video: play only while hero is visible */
+    const heroBgVideo = document.querySelector('.hero-vid video');
+    if (heroBgVideo) new IntersectionObserver(([e]) => { e.isIntersecting ? heroBgVideo.play().catch(() => {}) : heroBgVideo.pause(); }).observe(document.getElementById('top'));
+
+    /* Count-up numbers */
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return;
+        o.disconnect();
+        const t0 = performance.now();
+        (function f(t) {
+          const p = Math.min((t - t0) / 1100, 1);
+          el.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
+          if (p < 1) requestAnimationFrame(f);
+        })(t0);
+      }, { threshold: 0.6 }).observe(el);
+    });
+
+    /* Work wall: hover-to-play, built lazily */
+    function buildWall() {
+      const items = STUDIO_CONFIG.mediaSlots.portfolio;
+      const touch = window.matchMedia('(hover: none)').matches;
+      [['wallTrackA', items], ['wallTrackB', [...items].reverse()]].forEach(([id, list]) => {
+        const track = document.getElementById(id);
+        [...list, ...list].forEach((item, i) => {
+          const card = document.createElement('div');
+          card.className = 'wall-card cursor-play';
+          if (i >= list.length) card.setAttribute('aria-hidden', 'true');
+          const m = document.createElement('div');
+          m.className = 'absolute inset-0';
+          card.appendChild(m);
+          mountMedia(m, item, { autoplay: touch });
+          const tag = document.createElement('span');
+          tag.className = 'wall-tag';
+          tag.textContent = item.category === 'ugc' ? 'Handheld UGC' : 'Studio';
+          card.appendChild(tag);
+          const rec = document.createElement('button');
+          rec.type = 'button'; rec.tabIndex = -1; rec.className = 'recreate-pill';
+          rec.textContent = 'Recreate this look';
+          rec.addEventListener('click', (e) => { e.stopPropagation(); openSampleModal(); });
+          card.appendChild(rec);
+          card.addEventListener('pointerenter', () => { const v = card.querySelector('video'); if (v) v.play().catch(() => {}); });
+          card.addEventListener('pointerleave', () => { const v = card.querySelector('video'); if (v && !touch) v.pause(); });
+          track.appendChild(card);
+        });
+      });
+      lucide.createIcons();
+    }
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); buildWall(); } }, { rootMargin: '400px' }).observe(document.getElementById('wall'));
+
+    /* Process: pinned scroll storytelling on large screens */
+    window.addEventListener('scroll', () => {
+      if (!pinMQ.matches) return;
+      const r = procEl.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      if (span <= 0) return;
+      const p = Math.min(0.999, Math.max(0, -r.top / span));
+      const idx = Math.floor(p * procSteps.length);
+      if (idx !== procIdx) { procAuto = true; procSteps[idx].click(); procAuto = false; procIdx = idx; }
+    }, { passive: true });
+
+    /* Arena: which ad would you run */
+    const ARENA_KEYS = ['skincare', 'apparel', 'beverage'];
+    let arenaRound = 0, arenaScore = 0;
+    function arenaRender() {
+      const pr = STUDIO_CONFIG.mediaSlots.comparatorPresets[ARENA_KEYS[arenaRound]];
+      document.getElementById('arenaRound').textContent = `Round ${arenaRound + 1} / 3`;
+      document.querySelectorAll('#arenaDots span').forEach((d, i) => d.classList.toggle('on', i <= arenaRound));
+      const wrap = document.getElementById('arenaChoices');
+      wrap.innerHTML = ''; wrap.classList.remove('revealed'); delete wrap.dataset.locked;
+      const opts = [{ k: 'raw', m: pr.before }, { k: 'studio', m: pr.after }];
+      if (Math.random() < 0.5) opts.reverse();
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'arena-opt cursor-play';
+        const m = document.createElement('div'); m.className = 'absolute inset-0'; b.appendChild(m);
+        mountMedia(m, o.m, { autoplay: true });
+        const tag = document.createElement('span'); tag.className = 'arena-tag'; tag.textContent = o.k === 'studio' ? 'STUDIO OUTPUT' : 'RAW INPUT'; b.appendChild(tag);
+        b.addEventListener('click', () => {
+          if (wrap.dataset.locked) return;
+          wrap.dataset.locked = 1; wrap.classList.add('revealed'); b.classList.add('picked');
+          if (o.k === 'studio') arenaScore++;
+          setTimeout(() => { arenaRound++; arenaRound < ARENA_KEYS.length ? arenaRender() : arenaFinish(); }, 1500);
+        });
+        wrap.appendChild(b);
+      });
+      lucide.createIcons();
+    }
+    function arenaFinish() {
+      document.getElementById('arenaChoices').classList.add('hidden');
+      document.getElementById('arenaResult').classList.remove('hidden');
+      document.getElementById('arenaScore').textContent = `${arenaScore} of 3 picks were studio output`;
+      document.getElementById('arenaMsg').textContent = arenaScore >= 2
+        ? 'Your eye goes to the same thing shoppers do. A free sample shows what this would look like for your product.'
+        : 'Close call. A free sample lets you compare the two side by side with your own product.';
+    }
+    document.getElementById('arenaAgain').addEventListener('click', () => {
+      arenaRound = 0; arenaScore = 0;
+      document.getElementById('arenaResult').classList.add('hidden');
+      document.getElementById('arenaChoices').classList.remove('hidden');
+      arenaRender();
+    });
+    arenaRender();
+
+    /* Work dropdown shortcuts */
+    document.querySelectorAll('.nav-menu button').forEach(b => b.addEventListener('click', () => {
+      const f = document.querySelector(`.work-filter[data-filter="${b.dataset.go}"]`);
+      if (f) f.click();
+      const w = document.getElementById('work');
+      lenis ? lenis.scrollTo(w, { offset: -70 }) : w.scrollIntoView({ behavior: 'smooth' });
+      document.activeElement && document.activeElement.blur();
+    }));
+
+    /* Custom Play cursor on media */
+    const playCursor = document.getElementById('playCursor');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        playCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        const on = e.target.closest && e.target.closest('.cursor-play') && !e.target.closest('button:not(.arena-opt)');
+        playCursor.classList.toggle('on', !!on);
+      }, { passive: true });
+    }
+
+    /* Sample request: 3-step flow, photo upload, optional endpoint */
+    let sampleStep = 1;
+    function goSampleStep(n) {
+      if (n > sampleStep) {
+        const cur = sampleForm.querySelector(`.sample-step[data-step="${sampleStep}"]`);
+        if (![...cur.querySelectorAll('input:not([type=hidden]):not([type=file])')].every(i => i.reportValidity())) return;
+      }
+      sampleStep = Math.max(1, Math.min(3, n));
+      sampleForm.querySelectorAll('.sample-step').forEach(s => s.classList.toggle('hidden', +s.dataset.step !== sampleStep));
+      sampleForm.querySelectorAll('#sampleProgress .sp').forEach((s, i) => s.classList.toggle('on', i < sampleStep));
+      document.getElementById('sampleBack').classList.toggle('hidden', sampleStep === 1);
+      document.getElementById('sampleNext').textContent = sampleStep === 3 ? 'Send my free sample request' : 'Continue';
+    }
+    document.getElementById('sampleBack').addEventListener('click', () => goSampleStep(sampleStep - 1));
+    document.getElementById('resetSampleFormBtn').addEventListener('click', () => { goSampleStep(1); document.getElementById('sPhotoName').textContent = 'Add a product photo'; });
+    function chipGroup(id, onPick) {
+      document.querySelectorAll(`#${id} .sc`).forEach(c => c.addEventListener('click', () => {
+        document.querySelectorAll(`#${id} .sc`).forEach(x => x.classList.remove('on'));
+        c.classList.add('on'); onPick(c);
+      }));
+    }
+    chipGroup('sCatChips', c => { document.getElementById('sCategory').value = c.textContent; });
+    chipGroup('sFormatChips', c => { document.getElementById('sFormat').value = c.dataset.val; });
+    const sPhoto = document.getElementById('sPhoto'), sDrop = document.getElementById('sDrop');
+    function showPhoto() {
+      const f = sPhoto.files[0];
+      if (!f) return;
+      document.getElementById('sPhotoName').textContent = f.name;
+      const p = document.getElementById('sPhotoPrev');
+      p.innerHTML = '';
+      const im = document.createElement('img'); im.src = URL.createObjectURL(f); im.className = 'w-full h-full object-cover'; p.appendChild(im);
+    }
+    sPhoto.addEventListener('change', showPhoto);
+    ['dragover', 'dragenter'].forEach(ev => sDrop.addEventListener(ev, (e) => { e.preventDefault(); sDrop.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach(ev => sDrop.addEventListener(ev, () => sDrop.classList.remove('drag')));
+    sDrop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files.length) { sPhoto.files = e.dataTransfer.files; showPhoto(); } });
+
+    async function submitSample() {
+      const ep = STUDIO_CONFIG.formEndpoint;
+      const st = document.getElementById('sampleStatus');
+      if (!ep) { st.textContent = 'Last step: open the email below, or copy the brief and send it to us.'; return; }
+      st.textContent = 'Sending...';
+      try {
+        const fd = new FormData();
+        fd.append('brief', latestBrief);
+        fd.append('email', document.getElementById('sEmail').value);
+        const f = sPhoto.files[0];
+        if (f) fd.append('photo', f);
+        const r = await fetch(ep, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        st.textContent = r.ok ? 'Request sent. Expect your sample within 24 hours.' : 'Automatic sending failed. Please use the email button below.';
+      } catch (err) {
+        st.textContent = 'Automatic sending failed. Please use the email button below.';
+      }
+    }
+
+    
+    /* =========================================================================
+       FINAL PASS JS
+       ========================================================================= */
+    if (/[?&]edit/.test(location.search)) document.body.classList.add('edit');
+
+    /* Hero phone carousel: rotates on its own, swipe or tap tabs to jump */
+    const heroTabs = [...document.querySelectorAll('.hero-scene-tab')];
+    const HERO_DWELL = 6500;
+    let heroT0 = performance.now(), heroHold = false, heroSeen = true;
+    heroTabs.forEach(t => t.addEventListener('click', () => {
+      heroT0 = performance.now();
+      heroMediaMount.classList.remove('slide-in');
+      void heroMediaMount.offsetWidth;
+      heroMediaMount.classList.add('slide-in');
+    }));
+    function heroStep(dir) {
+      const i = heroTabs.findIndex(t => t.classList.contains('active'));
+      heroTabs[(i + dir + heroTabs.length) % heroTabs.length].click();
+    }
+    new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; heroT0 = performance.now(); }, { threshold: 0.25 }).observe(heroPerspective);
+    if (window.matchMedia('(hover: hover)').matches) {
+      heroPerspective.addEventListener('mouseenter', () => { heroHold = true; });
+      heroPerspective.addEventListener('mouseleave', () => { heroHold = false; heroT0 = performance.now(); });
+    }
+    let swipeX = null;
+    heroPerspective.addEventListener('touchstart', (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+    heroPerspective.addEventListener('touchend', (e) => {
+      if (swipeX === null) return;
+      const dx = e.changedTouches[0].clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 45) heroStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    (function heroLoop(now) {
+      const active = heroTabs.find(t => t.classList.contains('active'));
+      if (active) {
+        if (heroHold || !heroSeen || document.hidden) {
+          heroT0 = now - (parseFloat(active.style.getPropertyValue('--p')) || 0) * HERO_DWELL;
+        } else {
+          const p = Math.max(0, Math.min((now - heroT0) / HERO_DWELL, 1));
+          active.style.setProperty('--p', p);
+          if (p >= 1) heroStep(1);
+        }
+        heroTabs.forEach(t => { if (t !== active) t.style.setProperty('--p', 0); });
+      }
+      requestAnimationFrame(heroLoop);
+    })(performance.now());
+
+    /* Compare hint fades on first touch */
+    compareStage.addEventListener('pointerdown', () => document.getElementById('compareHint').classList.add('gone'), { once: true });
+
+    /* Making-of video: autoplay in view, chips seek */
+    const mv = document.getElementById('makingVideo');
+    const mPlayer = document.getElementById('makingPlayer');
+    const mBar = document.getElementById('makingBar');
+    const mToggle = document.getElementById('makingToggle');
+    const mChips = [...document.querySelectorAll('#makingChips .sc')];
+    const MAKING_MARKS = [0, 4.8, 8.6, 14.2, 16.0];
+    let mUserPaused = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!mUserPaused) mv.play().catch(() => {}); } else { mv.pause(); }
+    }, { threshold: 0.35 }).observe(mv);
+    mv.addEventListener('timeupdate', () => {
+      const t = mv.currentTime;
+      mBar.style.width = ((t / mv.duration) * 100 || 0) + '%';
+      let k = 0;
+      MAKING_MARKS.forEach((s, i) => { if (t >= s) k = i; });
+      mChips.forEach((c, i) => c.classList.toggle('on', i === k));
+    });
+    mv.addEventListener('play', () => mToggle.classList.add('hide'));
+    mv.addEventListener('pause', () => { if (mUserPaused) mToggle.classList.remove('hide'); });
+    mPlayer.addEventListener('click', () => {
+      if (mv.paused) { mUserPaused = false; mv.play().catch(() => {}); } else { mUserPaused = true; mv.pause(); }
+    });
+    mChips.forEach((c, i) => c.addEventListener('click', () => { mUserPaused = false; mv.currentTime = MAKING_MARKS[i] + 0.05; mv.play().catch(() => {}); }));
+    mv.addEventListener('error', () => { document.getElementById('making').style.display = 'none'; });
+
+    
+    /* Hide the sticky mobile CTA where it would duplicate a nearby button */
+    const stickyEl = document.getElementById('stickyCta');
+    const stickyBlockers = new Set();
+    const stickyIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => { e.isIntersecting ? stickyBlockers.add(e.target) : stickyBlockers.delete(e.target); });
+      stickyEl.classList.toggle('suppress', stickyBlockers.size > 0);
+    }, { threshold: 0.2 });
+    ['pricing', 'faq'].forEach(id => stickyIO.observe(document.getElementById(id)));
+    stickyIO.observe(document.querySelector('footer'));
+    new MutationObserver(() => stickyEl.classList.toggle('suppress', !document.getElementById('sampleModal').classList.contains('hidden') || stickyBlockers.size > 0))
+      .observe(document.getElementById('sampleModal'), { attributes: true, attributeFilter: ['class'] });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
