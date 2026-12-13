@@ -2038,7 +2038,7 @@
         const track = document.getElementById(id);
         [...list, ...list].forEach((item, i) => {
           const card = document.createElement('div');
-          card.className = 'wall-card cursor-play';
+          card.className = 'wall-card';
           if (i >= list.length) card.setAttribute('aria-hidden', 'true');
           const m = document.createElement('div');
           m.className = 'absolute inset-0';
