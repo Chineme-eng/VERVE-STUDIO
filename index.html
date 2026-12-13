@@ -718,8 +718,7 @@
   <section id="wall" class="text-white pt-20 overflow-hidden">
     <div class="max-w-[1200px] mx-auto px-5 sm:px-8 mb-10 reveal">
       <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.08] max-w-2xl">Every clip here started as <span class="font-serif italic font-normal">one product photo.</span></h2>
-      <p class="text-sm text-white/55 mt-3 max-w-md">Hover to play. Click Recreate on any clip to get something like it for your product.</p>
-    </div>
+     </div>
     <div class="wall-row"><div id="wallTrackA" class="wall-track"></div></div>
     <div class="wall-row mt-4"><div id="wallTrackB" class="wall-track reverse"></div></div>
   </section>
@@ -2044,7 +2043,7 @@
           const m = document.createElement('div');
           m.className = 'absolute inset-0';
           card.appendChild(m);
-          mountMedia(m, item, { autoplay: touch });
+          mountMedia(m, item, { autoplay: true });
           const tag = document.createElement('span');
           tag.className = 'wall-tag';
           tag.textContent = item.category === 'ugc' ? 'Handheld UGC' : 'Studio';
@@ -2054,8 +2053,6 @@
           rec.textContent = 'Recreate this look';
           rec.addEventListener('click', (e) => { e.stopPropagation(); openSampleModal(); });
           card.appendChild(rec);
-          card.addEventListener('pointerenter', () => { const v = card.querySelector('video'); if (v) v.play().catch(() => {}); });
-          card.addEventListener('pointerleave', () => { const v = card.querySelector('video'); if (v && !touch) v.pause(); });
           track.appendChild(card);
         });
       });
